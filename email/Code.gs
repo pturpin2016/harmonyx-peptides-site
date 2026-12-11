@@ -1,4 +1,4 @@
-// Harmony-X Backend v5.8 - Holiday Sale 25%, free shipping on 4+ vials, free bac water
+// Harmony-X Backend v5.9 - free shipping stays $0 in H11; H10 label stays inside the dropdown
 /**
  * Google Apps Script backend for the Harmony-X Cloudflare Pages site.
  * Customer-facing catalog data is read from the "Master Catalog" sheet.
@@ -1257,12 +1257,12 @@ function populateDraftInvoice_(spreadsheet, order) {
   ].filter(Boolean);
 
   sheet.getRange('A10').setValue(customerLines.join('\n'));
+  // H10 is a dropdown: only "USPS Priority Shipping" or "Local pickup".
+  // Free shipping (4+ paid vials) is the amount in H11, not a third label.
   sheet.getRange('H10').setValue(
     order.fulfillment.method === 'pickup'
       ? 'Local pickup'
-      : (order.fulfillment.shippingFee > 0
-          ? 'USPS Priority Shipping'
-          : 'USPS Priority Shipping — free')
+      : 'USPS Priority Shipping'
   );
   sheet.getRange('H11').setValue(Number(order.fulfillment.shippingFee) || 0)
     .setNumberFormat('$#,##0.00');
