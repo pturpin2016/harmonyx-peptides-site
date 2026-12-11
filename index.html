@@ -815,7 +815,8 @@
 
       #hxGiveaway { scroll-margin-top: 120px; }
       #hxGiveaway .card {
-        display: grid; grid-template-columns: 1.2fr .8fr;
+        display: grid; grid-template-columns: 1.15fr .85fr;
+        align-items: center;
         background: #FFFCF7; color: #1A1814;
         border: 1px solid rgba(176,138,62,.7);
         border-radius: 16px; overflow: hidden;
@@ -823,8 +824,8 @@
         font-family: Inter, system-ui, sans-serif;
       }
       #hxGiveaway img {
-        width: 100%; height: 100%; min-height: 280px;
-        object-fit: cover; object-position: center;
+        width: 100%; height: auto;
+        object-fit: contain; object-position: center;
         background: #F6ECE2; display: block;
       }
       #hxGiveaway .copy { padding: 1.35rem 1.35rem 1.2rem; }
@@ -1016,7 +1017,7 @@
       <span class="code">HOLIDAY25</span>
       <span><strong>25% OFF</strong> sitewide</span>
       <span class="perks">Free shipping on 4+ vials · Free 10 mL bac water</span>
-      <a class="give" href="#hxGiveaway">Giveaway · Dec 10 & Jan 10</a>
+      <a class="give" href="#hxGiveaway">Winner · Roger Santana</a>
       <a href="#catalog">Shop the catalog</a>
     </div>
     <div id="hxOffer" role="dialog" aria-modal="true" aria-labelledby="hxOfferTitle">
@@ -1027,7 +1028,7 @@
           <p class="brand">HARMONYX</p>
           <h2 id="hxOfferTitle">Holiday <em>Sale</em></h2>
           <p class="lede">Three gifts on the research catalog.</p>
-          <p class="giveaway-line"><a href="#hxGiveaway" id="hxOfferGiveaway">Giveaway</a> — one purchase enters you to win the Ultimate Starter Kit. Drawings December 10 and January 10.</p>
+          <p class="giveaway-line"><a href="#hxGiveaway" id="hxOfferGiveaway">Giveaway</a> — congratulations to Roger Santana, our first winner. Every purchase from December 11 through January 9 is one entry. Drawing January 10.</p>
           <div class="offers">
             <div class="offer">
               <strong>25% off</strong>
@@ -1090,23 +1091,25 @@
     <script>
       (function () {
         var markup = ''
-          + '<section id="hxGiveaway" aria-label="Ultimate Starter Kit giveaway">'
+          + '<section id="hxGiveaway" aria-label="First giveaway winner, Roger Santana">'
           + '<div class="card">'
-          + '<img src="/assets/giveaway-kit.jpg" alt="Ultimate Starter Kit: GLP-3X 30 mg, KLOW 80 mg, NAD+ 1000 mg, a 30 mL bacteriostatic water bottle, and a black travel case.">'
+          + '<img src="/assets/giveaway-kit.jpg" alt="Holiday Super Peptide Kit: a black hard case beside vials of GLP-3X 30 mg, KLOW 80 mg, NAD+ 1000 mg, and bacteriostatic water 30 mL.">'
           + '<div class="copy">'
-          + '<p class="kicker">Giveaway</p>'
-          + '<h2>Ultimate Starter Kit</h2>'
-          + '<p class="lede">One purchase before a drawing enters you in that drawing. Winners drawn <strong>December 10</strong> and <strong>January 10</strong>.</p>'
+          + '<p class="kicker">December 10, 2026</p>'
+          + '<h2>Congratulations, Roger Santana.</h2>'
+          + '<p class="lede">Our first giveaway winner. He received the <strong>Holiday Super Peptide Kit</strong>.</p>'
           + '<ul>'
-          + '<li>GLP-3X 30 mg</li>'
           + '<li>KLOW 80 mg</li>'
+          + '<li>GLP-3X 30 mg</li>'
           + '<li>NAD+ 1000 mg</li>'
-          + '<li>30 mL bacteriostatic water</li>'
-          + '<li>Travel and storage case</li>'
-          + '<li>Starter kit to begin your research</li>'
+          + '<li>Bac water 30 mL</li>'
+          + '<li>Hard case for travel and storage</li>'
+          + '<li>Storage vial caps</li>'
+          + '<li>Starter kit</li>'
           + '</ul>'
-          + '<a class="enter" href="#catalog">Shop to enter</a>'
-          + '<p class="fine">One qualifying purchase before each date is one entry. For qualified research purchasers. Not for human or veterinary use.</p>'
+          + '<p class="lede">The next drawing is <strong>January 10</strong>. Every purchase between December 11 and January 9 is one entry.</p>'
+          + '<a class="enter" href="#catalog">Shop the catalog to enter</a>'
+          + '<p class="fine">For qualified research purchasers. Not for human or veterinary use.</p>'
           + '</div></div></section>';
         function place() {
           var catalog = document.getElementById("catalog");
