@@ -50,7 +50,7 @@ function fillDaylightEmail_(html, order, invoiceUrl, dashboardUrl) {
 
   var fulfillLabel = fulfillment.label || fulfillment.method || order.fulfillmentLabel || "";
   if (!fulfillLabel && fulfillment.method === "pickup") fulfillLabel = "Local pickup";
-  if (!fulfillLabel && fulfillment.method === "ship") fulfillLabel = "USPS Priority shipping";
+  if (!fulfillLabel && fulfillment.method === "ship") fulfillLabel = "UPS Shipping";
   if (!fulfillLabel) fulfillLabel = "Local pickup";
 
   var itemRows = "";

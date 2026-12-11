@@ -287,7 +287,7 @@
                   if (shipMethod === "ship" || shipMethod === "shipping") {
                     if (paidVials >= 4) {
                       payload.fulfillment.shippingFee = 0;
-                      payload.fulfillment.label = "USPS Priority — free (4+ vials)";
+                      payload.fulfillment.label = "UPS Shipping — free (4+ vials)";
                     }
                   }
                   var sentCode = String(payload.promo.code || "").toUpperCase();

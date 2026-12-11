@@ -1,4 +1,4 @@
-// Harmony-X Backend v5.9 - free shipping stays $0 in H11; H10 label stays inside the dropdown
+// Harmony-X Backend v5.10 - ship with UPS. H10 dropdown is UPS Shipping or Local pickup; free shipping is $0 in H11.
 /**
  * Google Apps Script backend for the Harmony-X Cloudflare Pages site.
  * Customer-facing catalog data is read from the "Master Catalog" sheet.
@@ -345,8 +345,8 @@ function submitOrder(payload) {
     if (fulfillment.method === 'shipping') {
       fulfillment.shippingFee = paidVials >= 4 ? 0 : 15;
       fulfillment.label = fulfillment.shippingFee === 0
-        ? 'USPS Priority shipping — free (4+ vials)'
-        : 'USPS Priority shipping';
+        ? 'UPS Shipping — free (4+ vials)'
+        : 'UPS Shipping';
     }
 
     verifiedItems.push({
@@ -952,7 +952,7 @@ function buildInvoiceTemplate_(spreadsheet) {
 
   const fulfillmentRule = SpreadsheetApp.newDataValidation()
     .requireValueInList(
-      ['USPS Priority Shipping', 'Local pickup'],
+      ['UPS Shipping', 'Local pickup'],
       true
     )
     .setAllowInvalid(false)
@@ -1179,7 +1179,7 @@ function buildInvoiceTemplate_(spreadsheet) {
   sheet.getRange('H6').setValue(new Date())
     .setNumberFormat('mmm d, yyyy');
   sheet.getRange('H7').setValue('');
-  sheet.getRange('H10').setValue('USPS Priority Shipping');
+  sheet.getRange('H10').setValue('UPS Shipping');
   sheet.getRange('H12').setValue('Unpaid');
   sheet.getRange('H13').setValue(CONFIG.DEFAULT_PAYMENT_METHOD);
   sheet.getRange('A10').setValue('Customer information');
@@ -1257,12 +1257,19 @@ function populateDraftInvoice_(spreadsheet, order) {
   ].filter(Boolean);
 
   sheet.getRange('A10').setValue(customerLines.join('\n'));
-  // H10 is a dropdown: only "USPS Priority Shipping" or "Local pickup".
-  // Free shipping (4+ paid vials) is the amount in H11, not a third label.
+  // Replace the template dropdown before writing. The old list only
+  // allowed "USPS Priority Shipping", which rejects a UPS label.
+  // Free shipping (4+ paid vials) is $0 in H11, not a third H10 value.
+  sheet.getRange('H10').setDataValidation(
+    SpreadsheetApp.newDataValidation()
+      .requireValueInList(['UPS Shipping', 'Local pickup'], true)
+      .setAllowInvalid(false)
+      .build()
+  );
   sheet.getRange('H10').setValue(
     order.fulfillment.method === 'pickup'
       ? 'Local pickup'
-      : 'USPS Priority Shipping'
+      : 'UPS Shipping'
   );
   sheet.getRange('H11').setValue(Number(order.fulfillment.shippingFee) || 0)
     .setNumberFormat('$#,##0.00');
@@ -2555,7 +2562,7 @@ function logOrderToBusinessTracker_(order) {
     order.customer.phone,
     order.fulfillment.method === 'pickup'
       ? 'Local pickup'
-      : 'USPS Priority Shipping',
+      : 'UPS Shipping',
     formatAddressText_(order.customer.shippingAddress),
     order.totalVials,
     order.subtotal,
@@ -2963,7 +2970,7 @@ function validateFulfillment_(fulfillment, customer) {
 
   return {
     method: 'shipping',
-    label: 'USPS Priority shipping',
+    label: 'UPS Shipping',
     shippingFee: 15
   };
 }
@@ -3073,7 +3080,7 @@ function sendCustomerConfirmation_(order) {
   const fulfillmentText =
     order.fulfillment.method === 'pickup'
       ? 'Local pickup - $0.00'
-      : 'USPS Priority shipping - ' +
+      : 'UPS Shipping - ' +
         formatCurrency_(order.fulfillment.shippingFee);
 
   const textBody = [
@@ -3340,7 +3347,7 @@ function buildOwnerTextEmail_(order) {
     'FULFILLMENT: ' +
       (order.fulfillment.method === 'pickup'
         ? 'Local pickup'
-        : 'USPS Priority shipping'),
+        : 'UPS Shipping'),
     'SHIPPING: ' +
       formatCurrency_(order.fulfillment.shippingFee),
     'ESTIMATED REQUEST TOTAL: ' +
@@ -3532,7 +3539,7 @@ function buildOwnerHtmlEmail_(order) {
               escapeHtml_(
                 order.fulfillment.method === 'pickup'
                   ? 'Local pickup'
-                  : 'USPS Priority shipping'
+                  : 'UPS Shipping'
               ) +
             '</div>' +
             '<div><strong>Shipping:</strong> ' +
