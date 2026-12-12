@@ -813,14 +813,53 @@
         #hxSaleBar { padding-top: .6rem; padding-bottom: .6rem; }
       }
 
-      #hxGiveaway { scroll-margin-top: 120px; }
+      #hxGiveaway {
+        position: relative;
+        scroll-margin-top: 120px;
+        margin: 1.35rem 0 1.6rem;
+        padding: 18px;
+      }
+      #hxGiveaway .lights {
+        position: absolute;
+        inset: 0;
+        border-radius: 26px;
+        pointer-events: none;
+        padding: 12px;
+        background-color: #1b3a28;
+        background-image:
+          radial-gradient(circle at 7px 7px, #fff 0 1.5px, #d6453a 2px 5px, transparent 6px),
+          radial-gradient(circle at 24px 24px, #fff 0 1.5px, #2f8a45 2px 5px, transparent 6px),
+          radial-gradient(circle at 7px 24px, #fff 0 1.4px, #f0d48a 1.8px 4.8px, transparent 5.8px),
+          radial-gradient(circle at 24px 7px, #fff 0 1.3px, #f7f1e4 1.7px 4.4px, transparent 5.4px);
+        background-size: 34px 34px;
+        background-repeat: repeat;
+        -webkit-mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        mask-composite: exclude;
+        filter: drop-shadow(0 0 8px rgba(214, 69, 58, .28));
+        animation: hxLights 2.6s ease-in-out infinite;
+      }
+      @keyframes hxLights {
+        0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px rgba(214, 69, 58, .28)); }
+        50% { opacity: .78; filter: drop-shadow(0 0 5px rgba(240, 212, 138, .2)); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #hxGiveaway .lights { animation: none; }
+      }
       #hxGiveaway .card {
+        position: relative;
+        z-index: 1;
         display: grid; grid-template-columns: 1.15fr .85fr;
         align-items: center;
         background: #FFFCF7; color: #1A1814;
-        border: 1px solid rgba(176,138,62,.7);
+        border: 2px solid #B08A3E;
         border-radius: 16px; overflow: hidden;
-        box-shadow: 0 12px 32px rgba(26,24,20,.06);
+        box-shadow: 0 16px 36px rgba(26,24,20,.1);
         font-family: Inter, system-ui, sans-serif;
       }
       #hxGiveaway img {
@@ -1092,6 +1131,7 @@
       (function () {
         var markup = ''
           + '<section id="hxGiveaway" aria-label="First giveaway winner, Roger Santana">'
+          + '<div class="lights" aria-hidden="true"></div>'
           + '<div class="card">'
           + '<img src="/assets/giveaway-winner.jpg" alt="Holiday Super Peptide Kit: a black hard case beside vials of GLP-3X 30 mg, KLOW 80 mg, NAD+ 1000 mg, and bacteriostatic water 30 mL.">'
           + '<div class="copy">'
