@@ -1723,8 +1723,12 @@
           close.type = "button";
           close.textContent = "×";
           close.setAttribute("aria-label", "Close film");
-          close.style.cssText = "position:absolute;top:.5rem;right:.5rem;width:2rem;height:2rem;border:0;border-radius:999px;background:#fff;font-size:1.25rem;cursor:pointer;";
-          close.onclick = function () { overlay.remove(); };
+          close.style.cssText = "position:absolute;top:.5rem;right:.5rem;width:2.25rem;height:2.25rem;border:0;border-radius:999px;background:#fff;font-size:1.35rem;cursor:pointer;z-index:10;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.15);";
+          close.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            overlay.remove();
+          });
           var video = document.createElement("video");
           video.controls = true;
           video.playsInline = true;
