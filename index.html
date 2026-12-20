@@ -1669,6 +1669,101 @@
       })();
     </script>
 
+
+    <!-- hx-research-films -->
+    <script>
+      (function () {
+        var FILMS = {
+          nad: {
+            src: "/films/nad-plus.mp4?v=1",
+            poster: "/films/nad-poster.jpg?v=1",
+            label: "Watch the NAD+ film"
+          },
+          stack: {
+            src: "/films/wolverine-stack.mp4?v=1",
+            poster: "/films/wolverine-poster.jpg?v=1",
+            label: "Watch the Wolverine film"
+          }
+        };
+        function filmFor(name) {
+          var n = String(name || "").replace(/\s+/g, " ").trim();
+          if (/^NAD\+/i.test(n)) return FILMS.nad;
+          if (/^Wolverine\b/i.test(n)) return FILMS.stack;
+          if (/^(BPC-157|TB-500)\b/i.test(n)) {
+            return {
+              src: FILMS.stack.src,
+              poster: FILMS.stack.poster,
+              label: "Watch the Wolverine Stack film"
+            };
+          }
+          return null;
+        }
+        function panelOf(node) {
+          var el = node;
+          while (el && el !== document.body) {
+            if (el.querySelector && el.querySelector("[class*='text-3xl']")) return el;
+            el = el.parentElement;
+          }
+          return null;
+        }
+        function addFilmButtons() {
+          var links = document.querySelectorAll("a");
+          for (var i = 0; i < links.length; i++) {
+            var a = links[i];
+            if ((a.textContent || "").trim() !== "Request COA") continue;
+            var panel = panelOf(a);
+            if (!panel || panel.querySelector(".hx-film-btn")) continue;
+            var title = panel.querySelector("[class*='text-3xl']");
+            var film = filmFor(title && title.textContent);
+            if (!film) continue;
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "hx-film-btn";
+            btn.textContent = film.label;
+            btn.setAttribute("data-src", film.src);
+            btn.setAttribute("data-poster", film.poster);
+            btn.style.cssText = "display:inline-flex;align-items:center;border:1px solid #C4A35A;border-radius:6px;padding:.35rem .7rem;font-size:.8rem;color:#1A1814;background:#FBF6EA;cursor:pointer;font-family:inherit;";
+            btn.addEventListener("click", function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              var button = e.currentTarget;
+              var host = panelOf(button);
+              if (!host) return;
+              var wrap = host.querySelector(".hx-film-wrap");
+              if (!wrap) {
+                wrap = document.createElement("div");
+                wrap.className = "hx-film-wrap";
+                wrap.style.cssText = "margin:1.1rem 0 0;";
+                var video = document.createElement("video");
+                video.controls = true;
+                video.playsInline = true;
+                video.setAttribute("playsinline", "");
+                video.preload = "metadata";
+                video.poster = button.getAttribute("data-poster") || "";
+                video.src = button.getAttribute("data-src") || "";
+                video.style.cssText = "width:100%;max-height:360px;border-radius:12px;background:#0c1424;display:block;";
+                var note = document.createElement("p");
+                note.textContent = "Research use only · Not for human consumption";
+                note.style.cssText = "margin:.45rem 0 0;font-size:.75rem;letter-spacing:.03em;color:#8A8175;";
+                wrap.appendChild(video);
+                wrap.appendChild(note);
+                var row = button.parentElement;
+                if (row && row.parentElement) row.parentElement.insertBefore(wrap, row);
+                else host.appendChild(wrap);
+              }
+              var v = wrap.querySelector("video");
+              if (wrap.scrollIntoView) wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+              if (v && v.play) v.play().catch(function () {});
+            });
+            if (a.parentElement) a.parentElement.appendChild(btn);
+          }
+        }
+        new MutationObserver(addFilmButtons).observe(document.documentElement, { childList: true, subtree: true });
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addFilmButtons);
+        else addFilmButtons();
+      })();
+    </script>
+
 </body>
 </html>
 
