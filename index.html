@@ -1159,12 +1159,14 @@
         function place() {
           var catalog = document.getElementById("catalog");
           if (!catalog || !catalog.parentNode) return;
+          var basics = document.getElementById("hxPeptideBasics");
+          var anchor = basics && basics.parentNode === catalog.parentNode ? basics : catalog;
           var existing = document.getElementById("hxGiveaway");
-          if (existing && existing.nextElementSibling === catalog) return;
+          if (existing && existing.nextElementSibling === anchor) return;
           if (existing) existing.remove();
           var holder = document.createElement("div");
           holder.innerHTML = markup;
-          catalog.parentNode.insertBefore(holder.firstElementChild, catalog);
+          catalog.parentNode.insertBefore(holder.firstElementChild, anchor);
         }
         new MutationObserver(place).observe(document.documentElement, {
           childList: true,
@@ -1790,6 +1792,187 @@
         new MutationObserver(addFilmButtons).observe(document.documentElement, { childList: true, subtree: true });
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addFilmButtons);
         else addFilmButtons();
+        window.hxOpenFilm = openFilmOverlay;
+      })();
+    </script>
+
+    <style>
+      #hxPeptideBasics {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 0 1.25rem 0.5rem;
+        font-family: Inter, system-ui, sans-serif;
+        color: #1A1814;
+      }
+      #hxPeptideBasics .card {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        text-align: left;
+        cursor: pointer;
+        background: linear-gradient(135deg, #FFFCF7 0%, #F7F3EC 100%);
+        border: 1px solid rgba(176, 138, 62, 0.35);
+        border-radius: 16px;
+        padding: 0.85rem;
+        box-shadow: 0 8px 28px rgba(26, 24, 20, 0.06);
+        color: inherit;
+        font: inherit;
+      }
+      #hxPeptideBasics .card:hover { border-color: #B08A3E; }
+      #hxPeptideBasics .still {
+        position: relative;
+        flex: 0 0 280px;
+        aspect-ratio: 16 / 9;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #0c1424;
+      }
+      #hxPeptideBasics .still img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      #hxPeptideBasics .play {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 3rem;
+        height: 3rem;
+        margin: -1.5rem 0 0 -1.5rem;
+        border-radius: 999px;
+        background: rgba(247, 243, 236, 0.94);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      }
+      #hxPeptideBasics .play::before {
+        content: "";
+        position: absolute;
+        left: 1.2rem;
+        top: 0.9rem;
+        border-style: solid;
+        border-width: 0.6rem 0 0.6rem 1rem;
+        border-color: transparent transparent transparent #1A1814;
+      }
+      #hxPeptideBasics .copy { flex: 1; min-width: 0; padding-right: 0.6rem; }
+      #hxPeptideBasics .kicker {
+        display: block;
+        margin: 0 0 0.35rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #B08A3E;
+      }
+      #hxPeptideBasics .title {
+        display: block;
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: 2rem;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+      #hxPeptideBasics .lede {
+        display: block;
+        margin-top: 0.5rem;
+        color: #6B6458;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        max-width: 36rem;
+      }
+      #hxPeptideBasics .cta {
+        display: inline-flex;
+        margin-top: 0.9rem;
+        border-radius: 8px;
+        background: #1A1814;
+        color: #F7F3EC;
+        padding: 0.65rem 1rem;
+        font-size: 0.9rem;
+      }
+      #hxPeptideBasics .card:hover .cta { background: #B08A3E; }
+      #hxPeptideBasics .fine {
+        display: block;
+        margin-top: 0.55rem;
+        font-size: 0.72rem;
+        color: #8A8175;
+      }
+      @media (max-width: 720px) {
+        #hxPeptideBasics .card { flex-direction: column; align-items: stretch; text-align: left; }
+        #hxPeptideBasics .still { flex-basis: auto; width: 100%; }
+        #hxPeptideBasics .copy { padding: 0.35rem 0.35rem 0.4rem; }
+        #hxPeptideBasics .title { font-size: 1.7rem; }
+      }
+    </style>
+    <script>
+      (function () {
+        var FILM = "/films/what-is-a-peptide.mp4?v=6";
+        var POSTER = "/films/what-is-a-peptide-poster.jpg";
+        function openBasics(e) {
+          if (e) { e.preventDefault(); e.stopPropagation(); }
+          if (window.hxOpenFilm) window.hxOpenFilm(FILM, POSTER, "What is a peptide?");
+          var menu = document.querySelector('header button[aria-label="Close menu"]');
+          if (menu) menu.click();
+        }
+        function placeCard() {
+          var catalog = document.getElementById("catalog");
+          if (!catalog || !catalog.parentNode) return;
+          var existing = document.getElementById("hxPeptideBasics");
+          if (existing && existing.nextElementSibling === catalog) return;
+          if (existing) existing.remove();
+          var section = document.createElement("section");
+          section.id = "hxPeptideBasics";
+          section.setAttribute("aria-label", "What is a peptide");
+          section.innerHTML =
+            '<button type="button" class="card">' +
+              '<span class="still">' +
+                '<img src="' + POSTER + '" alt="Still from the film, What is a peptide?">' +
+                '<span class="play" aria-hidden="true"></span>' +
+              '</span>' +
+              '<span class="copy">' +
+                '<span class="kicker">Start here</span>' +
+                '<span class="title">New to research peptides?</span>' +
+                '<span class="lede">What is a peptide? A short film on the basics, before you open a compound.</span>' +
+                '<span class="cta">Watch the film</span>' +
+                '<span class="fine">Research use only. Not for human consumption.</span>' +
+              '</span>' +
+            '</button>';
+          section.querySelector("button").addEventListener("click", openBasics);
+          catalog.parentNode.insertBefore(section, catalog);
+        }
+        function addHeaderLink() {
+          var headers = document.querySelectorAll("header");
+          for (var h = 0; h < headers.length; h++) {
+            var links = headers[h].querySelectorAll("a");
+            for (var i = 0; i < links.length; i++) {
+              var a = links[i];
+              if ((a.textContent || "").trim() !== "Catalog") continue;
+              var parent = a.parentElement;
+              if (!parent) continue;
+              var scope = parent.tagName === "LI" ? parent.parentElement : parent;
+              if (!scope || scope.querySelector("[data-hx-basics]")) continue;
+              var link = document.createElement("a");
+              link.href = "#what-is-a-peptide";
+              link.setAttribute("data-hx-basics", "1");
+              link.textContent = "What is a peptide?";
+              link.className = a.className;
+              link.addEventListener("click", openBasics);
+              if (parent.tagName === "LI") {
+                var li = document.createElement("li");
+                li.appendChild(link);
+                parent.parentElement.insertBefore(li, parent.nextSibling);
+              } else {
+                parent.insertBefore(link, a.nextSibling);
+              }
+            }
+          }
+        }
+        function scan() {
+          placeCard();
+          addHeaderLink();
+        }
+        new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan);
+        else scan();
       })();
     </script>
 
