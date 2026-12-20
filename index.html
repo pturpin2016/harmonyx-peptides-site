@@ -1836,3 +1836,71 @@
         setTimeout(scanPanels, 1500);
       })();
     </script>
+
+    <!-- hx-panel-scroll-fix-v2 -->
+    <style>
+      /* Stronger fix: force product & request panels to be scrollable */
+      [class*="fixed"][class*="z-50"] {
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior: contain !important;
+        touch-action: pan-y !important;
+        max-height: 90vh !important;
+        max-height: 90dvh !important;
+      }
+      /* Desktop centered product modal: remove transform that breaks overflow in some browsers */
+      @media (min-width: 768px) {
+        [class*="fixed"][class*="z-50"][class*="-translate-y-1/2"] {
+          top: 4vh !important;
+          left: 50% !important;
+          transform: translateX(-50%) !important; /* keep horizontal center, drop vertical translate */
+          max-height: 92vh !important;
+          overflow-y: auto !important;
+          height: auto !important;
+        }
+      }
+      .hx-film-wrap video {
+        max-height: 220px !important;
+        pointer-events: auto;
+      }
+    </style>
+    <script>
+      (function () {
+        function forceScroll(el) {
+          if (!el || !el.style) return;
+          el.style.overflowY = "auto";
+          el.style.webkitOverflowScrolling = "touch";
+          el.style.overscrollBehavior = "contain";
+          el.style.touchAction = "pan-y";
+          el.style.maxHeight = "90dvh";
+        }
+        function fixOpenPanels() {
+          // Find any open product/request panels
+          var candidates = document.querySelectorAll("[class*='fixed'][class*='z-50']");
+          for (var i = 0; i < candidates.length; i++) {
+            var el = candidates[i];
+            // Only touch ones that look like content panels (have a title or are tall)
+            if (el.querySelector("[class*='text-3xl'], [class*='text-2xl']") || el.scrollHeight > window.innerHeight * 0.6) {
+              forceScroll(el);
+              // Desktop: neutralize vertical transform if present
+              if (window.innerWidth >= 768 && el.className.indexOf("-translate-y-1/2") !== -1) {
+                el.style.top = "4vh";
+                el.style.transform = "translateX(-50%)";
+                el.style.maxHeight = "92vh";
+              }
+            }
+          }
+        }
+        // Run on mutations and periodically while panels are open
+        var obs = new MutationObserver(function () {
+          requestAnimationFrame(fixOpenPanels);
+        });
+        obs.observe(document.documentElement, { childList: true, subtree: true });
+        setInterval(fixOpenPanels, 800);
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", fixOpenPanels);
+        } else {
+          fixOpenPanels();
+        }
+      })();
+    </script>
