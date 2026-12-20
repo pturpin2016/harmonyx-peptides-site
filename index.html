@@ -1,1 +1,1769 @@
-$(cat /tmp/index_fixed.html)
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HarmonyX — Private Research Catalog</title>
+    <meta name="theme-color" content="#F7F3EC" />
+    <meta name="description" content="HarmonyX private research catalog — precision peptides for qualified research purchasers." />
+    <link rel="canonical" href="https://harmonyxpeptides.com/" />
+    <meta property="og:title" content="HarmonyX — Private Research Catalog" />
+    <meta property="og:image" content="https://harmonyxpeptides.com/og.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var PHOTO_3 = "/vials/G258A.jpg?v=20";
+        var PHOTO_10 = "/vials/FN2Ku.jpg?v=20";
+        function pick(img) {
+          var s = ((img.getAttribute("src") || "") + " " + (img.getAttribute("alt") || "")).toLowerCase();
+          if (s.indexOf("30ml") >= 0 || s.indexOf("30 ml") >= 0) return "";
+          if (/bacteriostatic-water-3ml|\b3ml\b|3 ml/.test(s) && /bacteriostatic|bac water|g258a|wyrll|rs4gu/.test(s)) return PHOTO_3;
+          if (/bacteriostatic-water-10ml|\b10ml\b|10 ml/.test(s) && /bacteriostatic|bac water|fn2ku|kedd6|s7ciu/.test(s)) return PHOTO_10;
+          return "";
+        }
+        function swap(img) {
+          if (img.getAttribute("data-hx-bac")) return;
+          var next = pick(img);
+          if (!next) return;
+          img.setAttribute("data-hx-bac", "1");
+          img.src = next;
+        }
+        
+        function injectGridComingSoon() {
+          return;
+          if (document.getElementById("hxComingSoonGrid")) return;
+          var cards = Array.from(document.querySelectorAll("article"));
+          var lastMP = null;
+          for (var i = 0; i < cards.length; i++) {
+            var t = cards[i].textContent || "";
+            if (t.indexOf("5-Amino-1MQ 50mg") !== -1 && t.indexOf("Most Popular") !== -1) {
+              lastMP = cards[i];
+              break;
+            }
+          }
+          if (!lastMP) return;
+          var li = lastMP.parentElement;
+          if (!li || li.tagName !== "LI") return;
+          var newLi = document.createElement("li");
+          newLi.id = "hxComingSoonGrid";
+          newLi.innerHTML =
+            '<div class="card">' +
+              '<div class="vial"><img src="/vials/nm5-endure-x.jpg?v=3" alt="NM5 Endure-X Blend" /></div>' +
+              '<p class="kicker">New Blend Coming Soon</p>' +
+              '<h3>NM5 Endure-X Blend</h3>' +
+              '<p class="blend">NAD+ 100 mg · MOTS-c 10 mg · 5-Amino-1MQ 10 mg<br><span style="font-size:.72rem;color:#8A8175;">Endurance & cellular energy research blend</span></p>' +
+              '<span class="badge">Arriving soon</span>' +
+            '</div>';
+          if (li.nextSibling) {
+            li.parentElement.insertBefore(newLi, li.nextSibling);
+          } else {
+            li.parentElement.appendChild(newLi);
+          }
+        }
+
+        function scan() {
+          document.querySelectorAll("img").forEach(swap);
+        }
+        new MutationObserver(scan).observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["src"]
+        });
+        document.addEventListener("error", function (e) {
+          var t = e.target;
+          if (t && t.tagName === "IMG") {
+            t.removeAttribute("data-hx-bac");
+            swap(t);
+          }
+        }, true);
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan);
+        else scan();
+      })();
+    </script>
+    <script>
+      (function () {
+        function goCoas() {
+          window.location.replace("https://harmonyxpeptides.com/coas/");
+        }
+        var path = (location.pathname || "").replace(/\/+$/, "") || "/";
+        if (path === "/coas") {
+          goCoas();
+          return;
+        }
+        var push = history.pushState.bind(history);
+        var replace = history.replaceState.bind(history);
+        function trapped(url) {
+          if (!url) return false;
+          var u = String(url);
+          try {
+            u = new URL(u, location.origin).pathname;
+          } catch (err) {}
+          u = u.replace(/\/+$/, "") || "/";
+          return u === "/coas";
+        }
+        history.pushState = function (state, title, url) {
+          if (trapped(url)) { goCoas(); return; }
+          return push(state, title, url);
+        };
+        history.replaceState = function (state, title, url) {
+          if (trapped(url)) { goCoas(); return; }
+          return replace(state, title, url);
+        };
+        document.addEventListener("click", function (e) {
+          var a = e.target && e.target.closest ? e.target.closest("a") : null;
+          if (!a) return;
+          var href = a.getAttribute("href") || "";
+          if (href === "/coas" || href === "/coas/" || href.indexOf("/coas/") === 0) {
+            e.preventDefault();
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+            goCoas();
+          }
+        }, true);
+      })();
+    </script>
+    <script>
+      try {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          regs.forEach(function (reg) { reg.unregister(); });
+        });
+      } catch (e) {}
+    </script>
+    <script>
+      (function () {
+        var EMAIL = "research@harmony-x.com";
+        function mailHref(name) {
+          var subject = name ? "Product information: " + name : "Product information request";
+          var body = name
+            ? "Hello HarmonyX,\n\nI would like more detailed information on " + name + ".\n\n"
+            : "Hello HarmonyX,\n\nI would like more detailed information on a catalog product.\n\n";
+          return "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        }
+        function productName(node) {
+          var root = node.closest("[role='dialog'], article, section, li") || document;
+          var heading = root.querySelector("h2, h3");
+          var text = heading && heading.textContent ? heading.textContent.trim() : "";
+          if (!text || text.length > 80) return "";
+          return text;
+        }
+        function addCatalogNote() {
+          if (document.getElementById("hxEmailCatalogNote")) return;
+          var heads = document.querySelectorAll("h2");
+          for (var i = 0; i < heads.length; i++) {
+            if ((heads[i].textContent || "").indexOf("Every vial we stand behind") === -1) continue;
+            var para = heads[i].parentElement && heads[i].parentElement.querySelector("p");
+            if (!para) return;
+            var note = document.createElement("p");
+            note.id = "hxEmailCatalogNote";
+            note.style.cssText = "margin:.7rem 0 0;max-width:36rem;color:#6B6458;font-size:.875rem;line-height:1.55;";
+            note.innerHTML = "Need more detail on a product? Email <a href=\"" + mailHref("") + "\" style=\"color:#8A6A32;text-decoration:underline;\">" + EMAIL + "</a> and we will send what we have on file.";
+            para.insertAdjacentElement("afterend", note);
+            return;
+          }
+        }
+        function addProductLinks() {
+          var links = document.querySelectorAll("a");
+          for (var i = 0; i < links.length; i++) {
+            var a = links[i];
+            if ((a.textContent || "").trim() !== "Request COA") continue;
+            var wrap = a.parentElement;
+            if (!wrap || wrap.querySelector(".hx-email-details")) continue;
+            var name = productName(a);
+            var extra = document.createElement("a");
+            extra.className = "hx-email-details";
+            extra.href = mailHref(name);
+            extra.textContent = "Email for details";
+            extra.style.cssText = "display:inline-flex;align-items:center;border:1px solid rgba(26,24,20,.16);border-radius:6px;padding:.35rem .7rem;font-size:.8rem;color:#1A1814;text-decoration:none;background:#fff;";
+            wrap.appendChild(extra);
+          }
+        }
+        
+        function injectGridComingSoon() {
+          return;
+          if (document.getElementById("hxComingSoonGrid")) return;
+          var cards = Array.from(document.querySelectorAll("article"));
+          var lastMP = null;
+          for (var i = 0; i < cards.length; i++) {
+            var t = cards[i].textContent || "";
+            if (t.indexOf("5-Amino-1MQ 50mg") !== -1 && t.indexOf("Most Popular") !== -1) {
+              lastMP = cards[i];
+              break;
+            }
+          }
+          if (!lastMP) return;
+          var li = lastMP.parentElement;
+          if (!li || li.tagName !== "LI") return;
+          var newLi = document.createElement("li");
+          newLi.id = "hxComingSoonGrid";
+          newLi.innerHTML =
+            '<div class="card">' +
+              '<div class="vial"><img src="/vials/nm5-endure-x.jpg?v=3" alt="NM5 Endure-X Blend" /></div>' +
+              '<p class="kicker">New Blend Coming Soon</p>' +
+              '<h3>NM5 Endure-X Blend</h3>' +
+              '<p class="blend">NAD+ 100 mg · MOTS-c 10 mg · 5-Amino-1MQ 10 mg<br><span style="font-size:.72rem;color:#8A8175;">Endurance & cellular energy research blend</span></p>' +
+              '<span class="badge">Arriving soon</span>' +
+            '</div>';
+          if (li.nextSibling) {
+            li.parentElement.insertBefore(newLi, li.nextSibling);
+          } else {
+            li.parentElement.appendChild(newLi);
+          }
+        }
+
+        function scan() {
+          addCatalogNote();
+          addProductLinks();
+        }
+        new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan);
+        else scan();
+      })();
+    </script>
+
+    <script>
+      (function () {
+        var orig = window.fetch;
+        if (!orig) return;
+        try {
+          var rawCart = localStorage.getItem("hx_cart_v1");
+          if (rawCart) {
+            var lines = JSON.parse(rawCart);
+            if (Array.isArray(lines)) {
+              var next = lines.filter(function (line) {
+                return !/snap[\s-]*8/i.test((line && line.productName) || "");
+              });
+              if (next.length !== lines.length) localStorage.setItem("hx_cart_v1", JSON.stringify(next));
+            }
+          }
+        } catch (e) {}
+        window.fetch = function (input, init) {
+          var url = "";
+          try { url = typeof input === "string" ? input : (input && input.url) || ""; } catch (e) {}
+          if (url.indexOf("/api/catalog") !== -1 && url.indexOf("hx=glp2x94") === -1) {
+            var busted = url + (url.indexOf("?") === -1 ? "?" : "&") + "hx=glp2x94";
+            if (typeof input === "string") input = busted;
+            else if (input && input.url) input = new Request(busted, input);
+            url = busted;
+          }
+          var method = "GET";
+          try { method = (init && init.method) || (input && input.method) || "GET"; } catch (e) {}
+          if (String(method).toUpperCase() === "POST" && url.indexOf("/api/order") !== -1 && init && typeof init.body === "string") {
+            try {
+              var payload = JSON.parse(init.body);
+              if (payload && Array.isArray(payload.items)) {
+                var kept = [];
+                var invoiceNotes = [];
+                for (var n = 0; n < payload.items.length; n++) {
+                  var it = payload.items[n];
+                  var nm = (it && it.productName) || "";
+                  var qty = Number(it && it.vialQuantity) || 0;
+                  if (/oxytocin/i.test(nm) && /nasal/i.test(nm) && !window.__hxOxyNasalOnServer) {
+                    var oxyTotal = Math.round(qty * 75.99 * 100) / 100;
+                    invoiceNotes.push("ADD TO INVOICE: Oxytocin Nasal Spray 5mg x " + qty + " @ $75.99 = $" + oxyTotal.toFixed(2) + ". This item is not on the Master Catalog sheet yet, so price this line by hand. If a promo code is on the order, apply that same percent to this line.");
+                  } else if (/dihexa/i.test(nm) && !window.__hxBlendNasalOnServer) {
+                    var blendTotal = Math.round(qty * 130 * 100) / 100;
+                    invoiceNotes.push("ADD TO INVOICE: Semax/Selank/Dihexa Nasal Spray 15mg x " + qty + " @ $130.00 = $" + blendTotal.toFixed(2) + ". This item is not on the Master Catalog sheet yet, so price this line by hand. If a promo code is on the order, apply that same percent to this line.");
+                  } else if (/\bhcg\b/i.test(nm) && !window.__hxHcgOnServer) {
+                    var hcgTotal = Math.round(qty * 54.99 * 100) / 100;
+                    invoiceNotes.push("ADD TO INVOICE: HCG 5000 IU x " + qty + " @ $54.99 = $" + hcgTotal.toFixed(2) + ". This item is not on the Master Catalog sheet yet, so price this line by hand. If a promo code is on the order, apply that same percent to this line.");
+                  } else if (/dsip/i.test(nm) && /nasal/i.test(nm)) {
+                    // DSIP Nasal Spray 5mg is listed, but currently not in stock.
+                  } else if (!/snap[\s-]*8/i.test(nm)) kept.push(it);
+                }
+
+                (function () {
+                  payload.customer = payload.customer || {};
+                  payload.fulfillment = payload.fulfillment || {};
+                  payload.promo = payload.promo || {};
+                  var paidVials = 0;
+                  var scanItems = kept.length ? kept : (payload.items || []);
+                  for (var hv = 0; hv < scanItems.length; hv++) {
+                    var hn = String((scanItems[hv] && scanItems[hv].productName) || "").toLowerCase();
+                    if (/bacteriostatic|syringe|alcohol|holder|\bpad\b/.test(hn)) continue;
+                    paidVials += Number(scanItems[hv].vialQuantity) || 0;
+                  }
+                  var shipMethod = String(payload.fulfillment.method || "");
+                  if (shipMethod === "ship" || shipMethod === "shipping") {
+                    if (paidVials >= 4) {
+                      payload.fulfillment.shippingFee = 0;
+                      payload.fulfillment.label = "UPS Shipping — free (4+ vials)";
+                    }
+                  }
+                  var sentCode = String(payload.promo.code || "").toUpperCase();
+                  var keepHigher = sentCode === "PLATINUM30" || sentCode === "LABORDAY30" || sentCode === "MIX50";
+                  if (!keepHigher) {
+                    payload.promo = {
+                      code: "HOLIDAY25",
+                      percent: 25,
+                      label: "Holiday Sale — 25% off",
+                      discount: payload.promo.discount || 0
+                    };
+                  }
+                })();
+
+                if (kept.length) {
+                  payload.items = kept;
+                  if (invoiceNotes.length) {
+                    var addNote = invoiceNotes.join("\n");
+                    payload.customer = payload.customer || {};
+                    payload.customer.notes = payload.customer.notes ? (payload.customer.notes + "\n" + addNote) : addNote;
+                  }
+                  init = Object.assign({}, init, { body: JSON.stringify(payload) });
+                } else if (invoiceNotes.length) {
+                    var addNote = invoiceNotes.join("\n");
+                    var c = payload.customer || {};
+                    var ship = c.shippingAddress || {};
+                    var addr = [ship.address1, ship.address2, ship.city, ship.state, ship.postalCode, ship.country].filter(Boolean).join(", ");
+                    var f = payload.fulfillment || {};
+                    var promo = payload.promo || {};
+                    var msg = [
+                      "ORDER REQUEST",
+                      addNote,
+                      "Name: " + (c.name || ""),
+                      "Email: " + (c.email || ""),
+                      "Phone: " + (c.phone || ""),
+                      "Fulfillment: " + (f.label || f.method || ""),
+                      "Shipping fee: $" + Number(f.shippingFee || 0).toFixed(2),
+                      addr ? ("Address: " + addr) : "",
+                      c.notes ? ("Customer notes: " + c.notes) : "",
+                      promo.code ? ("Promo code entered: " + promo.code) : ""
+                    ].filter(Boolean).join("\n");
+                    init = Object.assign({}, init, {
+                      body: JSON.stringify({
+                        type: "contact",
+                        name: c.name || "HarmonyX customer",
+                        email: c.email || "",
+                        message: msg,
+                        turnstileToken: payload.turnstileToken || ""
+                      })
+                    });
+                } else if (kept.length !== payload.items.length) {
+                  payload.items = kept;
+                  init = Object.assign({}, init, { body: JSON.stringify(payload) });
+                }
+              }
+            } catch (err) {}
+          }
+          var pending = orig.call(this, input, init);
+          if (url.indexOf("/api/catalog") === -1 && url.indexOf("catalog-fallback.json") === -1) return pending;
+          return pending.then(function (res) {
+            return res.clone().json().then(function (data) {
+              var products = data && data.products;
+              if (!products) return res;
+              var liveCatalog = url.indexOf("/api/catalog") !== -1;
+              var changed = false;
+              var hasOxyNasal = false;
+              var hasBlendNasal = false;
+              var hasDsipNasal = false;
+              var hasNm5 = false;
+              var hasHcg = false;
+              for (var i = 0; i < products.length; i++) {
+                var item = products[i];
+                if (!item || !item.name) continue;
+                if (/epithalon/i.test(item.name) && /10\s*mg/i.test(item.name)) {
+                  products[i] = Object.assign({}, item, { name: "Epithalon 50mg", retailPrice: 125.99 });
+                  changed = true;
+                }
+                if (/glp-2x/i.test(item.name) && /15\s*mg/i.test(item.name)) {
+                  products[i] = Object.assign({}, item, { retailPrice: 94.99, localStock: true });
+                  changed = true;
+                }
+                if (/oxytocin/i.test(item.name) && /nasal/i.test(item.name)) {
+                  products[i] = Object.assign({}, item, { retailPrice: 75.99, localStock: true, category: "Nasal" });
+                  changed = true;
+                  hasOxyNasal = true;
+                  if (liveCatalog) window.__hxOxyNasalOnServer = true;
+                }
+                if (/dihexa/i.test(item.name) || (/semax/i.test(item.name) && /selank/i.test(item.name) && /nasal|spray/i.test(item.name))) {
+                  products[i] = Object.assign({}, item, {
+                    name: "Semax/Selank/Dihexa Nasal Spray 15mg",
+                    category: "Nasal",
+                    retailPrice: 130,
+                    localStock: true,
+                    description: "Intranasal research blend of Semax, Selank, and Dihexa, 15 mg per bottle, studied in neurocognitive pathway research.",
+                    highlights: "Nasal Spray | Semax | Selank | Dihexa | 15 mg"
+                  });
+                  changed = true;
+                  hasBlendNasal = true;
+                  if (liveCatalog) window.__hxBlendNasalOnServer = true;
+                }
+
+                if (/nm5|endure-x|endure x/i.test(item.name)) {
+                  products[i] = Object.assign({}, item, {
+                    name: "NM5 Endure-X Blend",
+                    category: "Mitochondrial & Metabolic Pathway Research",
+                    retailPrice: 99.99,
+                    localStock: true,
+                    featured: true,
+                    description: "Endurance and cellular energy research blend: NAD+ 100 mg, MOTS-c 10 mg, and 5-Amino-1MQ 10 mg.",
+                    highlights: "NAD+ 100 mg | MOTS-c 10 mg | 5-Amino-1MQ 10 mg"
+                  });
+                  changed = true;
+                  hasNm5 = true;
+                  if (liveCatalog) window.__hxNm5OnServer = true;
+                }
+
+                if (/dsip/i.test(item.name) && /nasal/i.test(item.name)) {
+                  products[i] = Object.assign({}, item, {
+                    name: "DSIP Nasal Spray 5mg",
+                    category: "Currently Out of Stock",
+                    retailPrice: 99.99,
+                    localStock: false,
+                    featured: false,
+                    popularRank: null,
+                    description: "Intranasal DSIP research preparation, 5 mg per bottle, studied in sleep-architecture and circadian-pathway research.",
+                    productDetails: "DSIP (delta sleep-inducing peptide) is a research peptide studied in the literature for sleep-architecture and circadian-pathway research. This listing is a 5 mg nasal spray research preparation. For laboratory and research use only; not evaluated for human or veterinary use.",
+                    highlights: "Nasal Spray | Sleep-Architecture Pathway | 5 mg",
+                    researchGuideUrl: "https://harmonyxpeptides.com/PDF%20Peptides%20One%20Pager/DSIP%20One%20Pager.pdf"
+                  });
+                  changed = true;
+                  hasDsipNasal = true;
+                }
+
+                if (/\bhcg\b/i.test(item.name)) {
+                  products[i] = Object.assign({}, item, {
+                    name: "HCG 5000 IU",
+                    category: "Neuroendocrine Signaling Research",
+                    retailPrice: 54.99,
+                    localStock: true,
+                    description: "Glycoprotein hormone studied for luteinizing-hormone receptor signaling in research models. 5000 IU per vial.",
+                    productDetails: "HCG (human chorionic gonadotropin) is a glycoprotein hormone studied in the research literature for luteinizing-hormone receptor signaling and reproductive-axis pathway models. This listing is 5000 IU per vial. For laboratory and research use only; not evaluated for human or veterinary use.",
+                    highlights: "5000 IU | LH-Receptor Signaling"
+                  });
+                  changed = true;
+                  hasHcg = true;
+                  if (liveCatalog) window.__hxHcgOnServer = true;
+                }
+              }
+              var oosKeys = ["dsip 5 mg","tesamorelin 10 mg","5 amino 1mq 10 mg","glp 2x 10 mg","glp 3x 20 mg","mots c 10 mg","ss 31 10 mg","glutathione 500 mg","glutathione 600 mg","wolverine 10 mg"];
+              function hxNormName(name) {
+                return String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/(\d+)\s*mg/g, "$1 mg").replace(/\s+/g, " ").trim();
+              }
+              for (var o = 0; o < products.length; o++) {
+                var stockItem = products[o];
+                if (!stockItem || !stockItem.name) continue;
+                var normalized = hxNormName(stockItem.name);
+                if (normalized.indexOf("nasal") !== -1) continue;
+                var out = false;
+                for (var k = 0; k < oosKeys.length; k++) {
+                  if (normalized.indexOf(oosKeys[k]) !== -1) { out = true; break; }
+                }
+                if (!out) continue;
+                products[o] = Object.assign({}, stockItem, {
+                  category: "Currently Out of Stock",
+                  localStock: false,
+                  featured: false,
+                  popularRank: null
+                });
+                changed = true;
+              }
+              for (var j = products.length - 1; j >= 0; j--) {
+                var snapName = (products[j] && products[j].name) || "";
+                if (/snap[\s-]*8/i.test(snapName)) {
+                  products.splice(j, 1);
+                  changed = true;
+                }
+              }
+              if (!hasOxyNasal) {
+                products.push({
+                  id: "oxytocin-nasal-spray-5mg-53",
+                  name: "Oxytocin Nasal Spray 5mg",
+                  category: "Nasal",
+                  description: "Intranasal oxytocin research preparation, 5 mg per bottle, studied in neuroendocrine and social-signaling pathway research.",
+                  productDetails: "Oxytocin is a neuropeptide studied in the literature for social-behavior and stress-modulation signaling research. This listing is a 5 mg nasal spray research preparation. For laboratory and research use only; not evaluated for human or veterinary use.",
+                  highlights: "Nasal Spray | Neuroendocrine Signaling | 5 mg",
+                  researchGuideUrl: "https://harmonyxpeptides.com/PDF%20Peptides%20One%20Pager/OXYTOCIN%20One%20Pager.pdf",
+                  featured: false,
+                  popularRank: null,
+                  retailPrice: 75.99,
+                  localStock: true
+                });
+                changed = true;
+                if (liveCatalog) window.__hxOxyNasalOnServer = false;
+              }
+              if (!hasDsipNasal) {
+                products.push({
+                  id: "dsip-nasal-spray-5mg-56",
+                  name: "DSIP Nasal Spray 5mg",
+                  category: "Currently Out of Stock",
+                  description: "Intranasal DSIP research preparation, 5 mg per bottle, studied in sleep-architecture and circadian-pathway research.",
+                  productDetails: "DSIP (delta sleep-inducing peptide) is a research peptide studied in the literature for sleep-architecture and circadian-pathway research. This listing is a 5 mg nasal spray research preparation. For laboratory and research use only; not evaluated for human or veterinary use.",
+                  highlights: "Nasal Spray | Sleep-Architecture Pathway | 5 mg",
+                  researchGuideUrl: "https://harmonyxpeptides.com/PDF%20Peptides%20One%20Pager/DSIP%20One%20Pager.pdf",
+                  featured: false,
+                  popularRank: null,
+                  retailPrice: 99.99,
+                  localStock: false
+                });
+                changed = true;
+              }
+
+              if (!hasBlendNasal) {
+                products.push({
+                  id: "semax-selank-dihexa-nasal-15mg-54",
+                  name: "Semax/Selank/Dihexa Nasal Spray 15mg",
+                  category: "Nasal",
+                  description: "Intranasal research blend of Semax, Selank, and Dihexa, 15 mg per bottle, studied in neurocognitive pathway research.",
+                  productDetails: "This 15 mg nasal spray pairs Semax, Selank, and Dihexa for neurocognitive pathway research. For laboratory and research use only; not evaluated for human or veterinary use.",
+                  highlights: "Nasal Spray | Semax | Selank | Dihexa | 15 mg",
+                  researchGuideUrl: "https://harmonyxpeptides.com/coas/Semax-Selank-Dihexa-15mg-COA3970.html",
+                  featured: false,
+                  popularRank: null,
+                  retailPrice: 130,
+                  localStock: true
+                });
+                changed = true;
+                if (liveCatalog) window.__hxBlendNasalOnServer = false;
+              }
+
+              if (!hasNm5) {
+                products.push({
+                  id: "nm5-endure-x-blend",
+                  name: "NM5 Endure-X Blend",
+                  category: "Mitochondrial & Metabolic Pathway Research",
+                  description: "Endurance and cellular energy research blend: NAD+ 100 mg, MOTS-c 10 mg, and 5-Amino-1MQ 10 mg.",
+                  productDetails: "NM5 Endure-X pairs NAD+ 100 mg, MOTS-c 10 mg, and 5-Amino-1MQ 10 mg for endurance and cellular energy pathway research. For laboratory and research use only; not evaluated for human or veterinary use.",
+                  highlights: "NAD+ 100 mg | MOTS-c 10 mg | 5-Amino-1MQ 10 mg",
+                  researchGuideUrl: "",
+                  featured: true,
+                  popularRank: 3,
+                  retailPrice: 99.99,
+                  localStock: true
+                });
+                changed = true;
+                if (liveCatalog) window.__hxNm5OnServer = false;
+              }
+
+              if (!hasHcg) {
+                products.push({
+                  id: "hcg-5000-iu-55",
+                  name: "HCG 5000 IU",
+                  category: "Neuroendocrine Signaling Research",
+                  description: "Glycoprotein hormone studied for luteinizing-hormone receptor signaling in research models. 5000 IU per vial.",
+                  productDetails: "HCG (human chorionic gonadotropin) is a glycoprotein hormone studied in the research literature for luteinizing-hormone receptor signaling and reproductive-axis pathway models. This listing is 5000 IU per vial. For laboratory and research use only; not evaluated for human or veterinary use.",
+                  highlights: "5000 IU | LH-Receptor Signaling",
+                  researchGuideUrl: "",
+                  featured: false,
+                  popularRank: null,
+                  retailPrice: 54.99,
+                  localStock: true
+                });
+                changed = true;
+                if (liveCatalog) window.__hxHcgOnServer = false;
+              }
+
+              if (!changed) return res;
+              var headers = new Headers(res.headers);
+              headers.delete("content-length");
+              return new Response(JSON.stringify(data), { status: res.status, statusText: res.statusText, headers: headers });
+            }).catch(function () { return res; });
+          });
+        };
+      })();
+    </script>
+    <script>
+      (function () {
+        function cardText(img) {
+          var root = img.closest("article, [role='dialog']");
+          return root ? (root.textContent || "") : "";
+        }
+        function swap(img) {
+          if (!img || img.tagName !== "IMG") return;
+          var src = img.getAttribute("src") || "";
+          var text = cardText(img);
+          if (/dsip/i.test(text) && /nasal/i.test(text)) {
+            if (src.indexOf("dsip-nasal-spray-5mg") !== -1) return;
+            if (src.indexOf("Nasal-Spray") === -1 && src.indexOf("nasal") === -1) return;
+            img.src = "/vials/dsip-nasal-spray-5mg.jpg?v=2";
+            img.alt = "DSIP Nasal Spray 5mg";
+            return;
+          }
+          if (/oxytocin/i.test(text) && /nasal/i.test(text)) {
+            if (src.indexOf("oxytocin-nasal-spray-5mg") !== -1) return;
+            if (src.indexOf("Nasal-Spray") === -1 && src.indexOf("nasal") === -1) return;
+            img.src = "/vials/oxytocin-nasal-spray-5mg.jpg?v=5";
+            img.alt = "Oxytocin Nasal Spray 5mg";
+            return;
+          }
+          if (/dihexa/i.test(text)) {
+            if (src.indexOf("semax-selank-dihexa-nasal-15mg") !== -1) return;
+            img.src = "/vials/semax-selank-dihexa-nasal-15mg.jpg?v=3";
+            img.alt = "Semax/Selank/Dihexa Nasal Spray 15mg";
+          }
+          if (/nm5|endure-x|endure x/i.test(text)) {
+            if (src.indexOf("nm5-endure-x") !== -1) return;
+            img.src = "/vials/nm5-endure-x.jpg?v=4";
+            img.alt = "NM5 Endure-X Blend";
+          }
+          if (/\bhcg\b/i.test(text)) {
+            if (src.indexOf("hcg-5000-iu") !== -1) return;
+            img.src = "/vials/hcg-5000-iu.jpg?v=1";
+            img.alt = "HCG 5000 IU";
+          }
+        }
+        
+        function injectGridComingSoon() {
+          return;
+          if (document.getElementById("hxComingSoonGrid")) return;
+          var cards = Array.from(document.querySelectorAll("article"));
+          var lastMP = null;
+          for (var i = 0; i < cards.length; i++) {
+            var t = cards[i].textContent || "";
+            if (t.indexOf("5-Amino-1MQ 50mg") !== -1 && t.indexOf("Most Popular") !== -1) {
+              lastMP = cards[i];
+              break;
+            }
+          }
+          if (!lastMP) return;
+          var li = lastMP.parentElement;
+          if (!li || li.tagName !== "LI") return;
+          var newLi = document.createElement("li");
+          newLi.id = "hxComingSoonGrid";
+          newLi.innerHTML =
+            '<div class="card">' +
+              '<div class="vial"><img src="/vials/nm5-endure-x.jpg?v=3" alt="NM5 Endure-X Blend" /></div>' +
+              '<p class="kicker">New Blend Coming Soon</p>' +
+              '<h3>NM5 Endure-X Blend</h3>' +
+              '<p class="blend">NAD+ 100 mg · MOTS-c 10 mg · 5-Amino-1MQ 10 mg<br><span style="font-size:.72rem;color:#8A8175;">Endurance & cellular energy research blend</span></p>' +
+              '<span class="badge">Arriving soon</span>' +
+            '</div>';
+          if (li.nextSibling) {
+            li.parentElement.insertBefore(newLi, li.nextSibling);
+          } else {
+            li.parentElement.appendChild(newLi);
+          }
+        }
+
+        function scan() {
+          document.querySelectorAll("img").forEach(swap);
+        }
+        new MutationObserver(scan).observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["src"]
+        });
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan);
+        else scan();
+      })();
+    </script>
+
+    <script type="module" crossorigin src="/assets/index-hx-20261109.js?v=sameorigin20261219"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-XAOMhhJ0.css">
+    <style>
+      #hxOffer {
+        position: fixed; inset: 0; z-index: 80;
+        display: none; align-items: flex-end; justify-content: center;
+        background: rgba(26,24,20,.38); padding: 1rem;
+      }
+      #hxOffer.open { display: flex; }
+      @media (min-width: 640px) { #hxOffer { align-items: center; } }
+      #hxOffer .card {
+        position: relative; width: 100%; max-width: 24rem;
+        background: #FFFCF7; color: #1A1814;
+        border: 1px solid rgba(26,24,20,.12);
+        border-radius: 14px; overflow: hidden;
+        box-shadow: 0 18px 50px rgba(26,24,20,.18);
+        font-family: Inter, system-ui, sans-serif;
+      }
+      #hxOffer .hero {
+        background: #F7F3EC; padding: 1.35rem 1.35rem 1.1rem;
+        border-bottom: 1px solid rgba(26,24,20,.1);
+      }
+      #hxOffer .kicker {
+        margin: 0; font-size: .7rem; font-weight: 600;
+        letter-spacing: .18em; color: #B08A3E; text-transform: uppercase;
+      }
+      #hxOffer h2 {
+        margin: .35rem 0 0;
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: 2rem; font-weight: 400; letter-spacing: -.02em; line-height: 1.1;
+      }
+      #hxOffer .lede { margin: .55rem 0 0; color: #6B6458; font-size: .9rem; line-height: 1.55; }
+      #hxOffer .offers { padding: 1rem 1.25rem 1.2rem; display: grid; gap: .7rem; }
+      #hxOffer .offer {
+        border: 1px solid rgba(26,24,20,.12); border-radius: 10px;
+        padding: .85rem .95rem; background: #F7F3EC;
+      }
+      #hxOffer .offer strong { display: block; font-size: 1.05rem; font-weight: 600; }
+      #hxOffer .offer span {
+        display: inline-block; margin-top: .25rem;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: .78rem; letter-spacing: .04em; color: #B08A3E;
+      }
+      #hxOffer .offer p { margin: .3rem 0 0; color: #6B6458; font-size: .82rem; line-height: 1.45; }
+      #hxOffer .actions { padding: 0 1.25rem 1.25rem; }
+      #hxOffer a.shop {
+        display: block; text-align: center; text-decoration: none;
+        background: #1A1814; color: #F7F3EC;
+        border-radius: 8px; padding: .8rem 1rem; font-size: .92rem; font-weight: 500;
+      }
+      #hxOffer a.shop:hover { background: #B08A3E; color: #FFFCF7; }
+      #hxOffer .fine { margin: .65rem 0 0; text-align: center; color: #6B6458; font-size: .72rem; line-height: 1.45; }
+      #hxOffer .x {
+        position: absolute; top: .65rem; right: .65rem;
+        width: 2.25rem; height: 2.25rem; border: 0; border-radius: 999px;
+        background: rgba(247,243,236,.92); color: #1A1814; cursor: pointer; font-size: 1.2rem;
+      }
+      #hxOffer .pct {
+        margin: .45rem 0 0;
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: 4.4rem; line-height: .85; letter-spacing: -.03em; color: #1A1814;
+      }
+      #hxOffer .pct span { color: #B08A3E; }
+
+      #hxOffer .hero {
+        display: flex; align-items: flex-end; gap: .2rem;
+        padding-right: .7rem;
+      }
+      #hxOffer .hero-copy { flex: 1 1 auto; min-width: 0; position: relative; z-index: 2; }
+      #hxOffer .pct { font-size: 3.35rem; }
+      #hxOffer h2 { font-size: 1.62rem; }
+      #hxOffer .leaves {
+        position: relative; flex: 0 0 138px; width: 138px; height: 176px;
+        margin: 0 -4px 0 0; pointer-events: none; align-self: center;
+      }
+      #hxOffer .leaf {
+        position: absolute; display: block; width: 128px; height: auto;
+        filter: drop-shadow(1px 4px 3px rgba(76,58,32,.22));
+      }
+      #hxOffer .leaf.a { width: 118px; left: 8px; top: 4px; transform: rotate(-18deg); }
+      #hxOffer .leaf.b { width: 132px; left: -6px; top: 28px; transform: rotate(14deg); }
+      #hxOffer .leaf.c { width: 96px; left: 28px; top: 78px; transform: rotate(32deg); }
+
+      #hxSaleBar {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 70;
+        display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+        gap: .45rem .75rem; min-height: 46px; padding: .45rem .9rem;
+        background: #1A1814; color: #F7F3EC;
+        border-bottom: 2px solid #B08A3E;
+        font-family: Inter, system-ui, sans-serif; font-size: .84rem;
+      }
+      .hx-was { color: #6B6458; text-decoration: line-through; font-weight: 400; margin-right: .4rem; }
+      .hx-now { color: #B08A3E !important; font-weight: 600; }
+      .hx-code { display: block; margin-top: .15rem; font-size: .65rem; letter-spacing: .12em; color: #B08A3E; font-weight: 600; }
+      #hxSaleBar .tag {
+        font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+        color: #1A1814; background: #E4C27A; border-radius: 999px; padding: .2rem .55rem;
+      }
+      #hxSaleBar strong { color: #E4C27A; letter-spacing: .06em; font-size: .95rem; }
+      #hxSaleBar .code {
+        font-family: ui-monospace, Menlo, monospace; letter-spacing: .08em; color: #E4C27A;
+      }
+      #hxSaleBar a {
+        color: #F7F3EC; text-decoration: none; border-bottom: 1px solid #B08A3E;
+      }
+      #hxSaleBar a:hover { color: #E4C27A; }
+      #hxSaleBar a.give {
+        color: #1A1814; background: #E4C27A; border: 0; border-radius: 999px;
+        padding: .2rem .6rem; font-weight: 600; letter-spacing: .04em;
+      }
+      #hxSaleBar a.give:hover { color: #1A1814; background: #F3DCA4; }
+      #hxSaleBar { min-height: 0; overflow: visible; }
+      /* The sale bar is fixed above the page. The request drawer was opening underneath it. */
+      body.hx-sale-on .fixed.inset-y-0.right-0.z-50,
+      body.hx-sale-on .fixed.inset-0.z-50 {
+        z-index: 75;
+      }
+      body.hx-sale-on .fixed.inset-y-0.right-0.z-50 {
+        border: 2px solid #B08A3E;
+      }
+      #hxSaleBar::after {
+        content: "";
+        position: absolute;
+        left: 0; right: 0; bottom: -16px;
+        height: 22px;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='22' viewBox='0 0 88 22'%3E%3Crect y='1' width='88' height='1.3' fill='%236d5a32'/%3E%3Cg%3E%3Crect x='8.7' y='2' width='4.6' height='2.6' rx='.4' fill='%234a433c'/%3E%3Crect x='9.1' y='2.8' width='3.8' height='.55' fill='%2390867c'/%3E%3Cellipse cx='11' cy='12.6' rx='4.7' ry='6' fill='%23E24B4B'/%3E%3Cellipse cx='11' cy='12.6' rx='4.7' ry='6' fill='none' stroke='%23a33232' stroke-width='.55'/%3E%3Cellipse cx='9.3' cy='10.2' rx='1.45' ry='2.1' fill='%23fff' opacity='.75'/%3E%3C/g%3E%3Cg transform='translate(22)'%3E%3Crect x='8.7' y='2' width='4.6' height='2.6' rx='.4' fill='%234a433c'/%3E%3Crect x='9.1' y='2.8' width='3.8' height='.55' fill='%2390867c'/%3E%3Cellipse cx='11' cy='12.6' rx='4.7' ry='6' fill='%232E9A4A'/%3E%3Cellipse cx='11' cy='12.6' rx='4.7' ry='6' fill='none' stroke='%231d6d34' stroke-width='.55'/%3E%3Cellipse cx='9.3' cy='10.2' rx='1.45' ry='2.1' fill='%23fff' opacity='.75'/%3E%3C/g%3E%3Cg transform='translate(44)'%3E%3Crect x='8.7' y='2' width='4.6' height='2.6' rx='.4' fill='%234a433c'/%3E%3Crect x='9.1' y='2.8' width='3.8' height='.55' fill='%2390867c'/%3E%3Cellipse cx='11' cy='12.6' rx='4.7' ry='6' fill='%23E4C27A'/%3E%3Cellipse cx='11' cy='12.6' rx='4.7' ry='6' fill='none' stroke='%23a4843e' stroke-width='.55'/%3E%3Cellipse cx='9.3' cy='10.2' rx='1.45' ry='2.1' fill='%23fff' opacity='.8'/%3E%3C/g%3E%3Cg transform='translate(66)'%3E%3Crect x='8.7' y='2' width='4.6' height='2.6' rx='.4' fill='%234a433c'/%3E%3Crect x='9.1' y='2.8' width='3.8' height='.55' fill='%2390867c'/%3E%3Cellipse cx='11' cy='12.6' rx='4.7' ry='6' fill='%233E7AD0'/%3E%3Cellipse cx='11' cy='12.6' rx='4.7' ry='6' fill='none' stroke='%232a5696' stroke-width='.55'/%3E%3Cellipse cx='9.3' cy='10.2' rx='1.45' ry='2.1' fill='%23fff' opacity='.75'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 88px 22px;
+        background-repeat: repeat-x;
+        filter: drop-shadow(0 1px 1px rgba(26,24,20,.28));
+      }
+      body.hx-sale-on { padding-top: 76px; }
+      #hxSaleBar .perks { color: rgba(247,243,236,.84); font-size: .78rem; }
+      #hxOffer .x { z-index: 3; }
+      #hxOffer .photo {
+        display: block; width: 100%; height: 176px; object-fit: cover; object-position: center 70%;
+      }
+      #hxOffer .sheet { padding: 1.15rem 1.35rem 1.25rem; text-align: center; }
+      #hxOffer .brand {
+        margin: 0; letter-spacing: .28em; font-size: .72rem; font-weight: 600; color: #B08A3E;
+      }
+      #hxOffer .sheet h2 { font-size: 2.35rem; margin-top: .35rem; }
+      #hxOffer .sheet h2 em { font-style: italic; color: #B08A3E; font-weight: 400; }
+      #hxOffer .sheet .lede {
+        margin: .2rem 0 .85rem;
+        font-family: "Instrument Serif", Georgia, serif;
+        font-style: italic; color: #3c3832; font-size: 1rem;
+      }
+      #hxOffer .sheet .offers { padding: 0; gap: 0; }
+      #hxOffer .sheet .offer {
+        background: transparent; border: 0; border-radius: 0;
+        border-top: 1px solid rgba(176,138,62,.4);
+        padding: .8rem .25rem .2rem; text-align: center;
+      }
+      #hxOffer .sheet .offer strong {
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: 1.65rem; font-weight: 400;
+      }
+      #hxOffer .sheet .actions { padding: 1rem 0 0; }
+      @media (max-width: 640px) {
+        body.hx-sale-on { padding-top: 118px; }
+        #hxSaleBar { padding-top: .6rem; padding-bottom: .6rem; }
+      }
+
+      #hxGiveaway {
+        position: relative;
+        scroll-margin-top: 120px;
+        margin: 1.35rem 0 1.6rem;
+        padding: 18px;
+      }
+      #hxGiveaway .lights {
+        position: absolute;
+        inset: 0;
+        border-radius: 26px;
+        pointer-events: none;
+        padding: 12px;
+        background-color: #1b3a28;
+        background-image:
+          radial-gradient(circle at 7px 7px, #fff 0 1.5px, #d6453a 2px 5px, transparent 6px),
+          radial-gradient(circle at 24px 24px, #fff 0 1.5px, #2f8a45 2px 5px, transparent 6px),
+          radial-gradient(circle at 7px 24px, #fff 0 1.4px, #f0d48a 1.8px 4.8px, transparent 5.8px),
+          radial-gradient(circle at 24px 7px, #fff 0 1.3px, #f7f1e4 1.7px 4.4px, transparent 5.4px);
+        background-size: 34px 34px;
+        background-repeat: repeat;
+        -webkit-mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        mask-composite: exclude;
+        filter: drop-shadow(0 0 8px rgba(214, 69, 58, .28));
+        animation: hxLights 2.6s ease-in-out infinite;
+      }
+      @keyframes hxLights {
+        0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px rgba(214, 69, 58, .28)); }
+        50% { opacity: .78; filter: drop-shadow(0 0 5px rgba(240, 212, 138, .2)); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #hxGiveaway .lights { animation: none; }
+      }
+      #hxGiveaway .card {
+        position: relative;
+        z-index: 1;
+        display: grid; grid-template-columns: 1.15fr .85fr;
+        align-items: center;
+        background: #FFFCF7; color: #1A1814;
+        border: 2px solid #B08A3E;
+        border-radius: 16px; overflow: hidden;
+        box-shadow: 0 16px 36px rgba(26,24,20,.1);
+        font-family: Inter, system-ui, sans-serif;
+      }
+      #hxGiveaway img {
+        width: 100%; height: auto;
+        object-fit: contain; object-position: center;
+        background: #F6ECE2; display: block;
+      }
+      #hxGiveaway .copy { padding: 1.35rem 1.35rem 1.2rem; }
+      #hxGiveaway .kicker {
+        margin: 0; font-size: .7rem; font-weight: 600;
+        letter-spacing: .18em; text-transform: uppercase; color: #B08A3E;
+      }
+      #hxGiveaway h2 {
+        margin: .25rem 0 .35rem;
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: 2.15rem; font-weight: 400; letter-spacing: -.02em; line-height: 1.05;
+      }
+      #hxGiveaway .lede { margin: 0 0 .85rem; color: #3c3832; font-size: .95rem; line-height: 1.5; }
+      #hxGiveaway .lede strong { color: #1A1814; }
+      #hxGiveaway ul {
+        margin: 0 0 .95rem; padding: 0; list-style: none;
+        display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .75rem;
+        font-size: .86rem; color: #3c3832;
+      }
+      #hxGiveaway li { padding-left: .7rem; position: relative; }
+      #hxGiveaway li::before {
+        content: ""; position: absolute; left: 0; top: .45rem;
+        width: .35rem; height: .35rem; border-radius: 999px; background: #B08A3E;
+      }
+      #hxGiveaway a.enter {
+        display: inline-block; text-decoration: none;
+        background: #1A1814; color: #F7F3EC;
+        border-radius: 8px; padding: .7rem 1rem; font-size: .9rem; font-weight: 500;
+      }
+      #hxGiveaway a.enter:hover { background: #B08A3E; color: #FFFCF7; }
+      #hxGiveaway .fine { margin: .7rem 0 0; color: #6B6458; font-size: .72rem; line-height: 1.45; }
+      #hxOffer .giveaway-line {
+        margin: .15rem 0 .9rem; font-size: .84rem; line-height: 1.45; color: #3c3832;
+      }
+      #hxOffer .giveaway-line a { color: #8C6A2E; font-weight: 600; }
+      @media (max-width: 800px) {
+        #hxGiveaway .card { grid-template-columns: 1fr; }
+        #hxGiveaway ul { grid-template-columns: 1fr; }
+      }
+
+      #hxSaleBar .stamp, #hxOffer .datestamp {
+        position: relative;
+        display: inline-block;
+        vertical-align: middle;
+      }
+      #hxSaleBar .stamp { margin: 0 .35rem; }
+      #hxSaleBar .stamp s, #hxOffer .datestamp s {
+        text-decoration-thickness: 1.5px;
+      }
+      #hxSaleBar .stamp s { color: rgba(247,243,236,.7); text-decoration-color: #E4C27A; }
+      #hxOffer .datestamp { margin: 0 .15rem 0 .15rem; }
+      #hxOffer .datestamp s { color: #8A8175; }
+      .hx-burst {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 72px;
+        height: 72px;
+        margin: -36px 0 0 -36px;
+        pointer-events: none;
+        z-index: 5;
+        transform: rotate(-4deg);
+        filter: drop-shadow(0 3px 4px rgba(26,24,20,.28));
+      }
+      .hx-burst svg { display: block; width: 100%; height: 100%; overflow: visible; }
+      .hx-burst .copy {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #1A1814;
+        text-align: center;
+        line-height: .92;
+      }
+      .hx-burst .copy b {
+        font-family: Inter, system-ui, sans-serif;
+        font-weight: 800;
+        font-size: .82rem;
+        letter-spacing: -.03em;
+      }
+      .hx-burst .copy i {
+        font-style: normal;
+        font-weight: 700;
+        font-size: .46rem;
+        letter-spacing: .11em;
+        text-transform: uppercase;
+        margin-top: 2px;
+      }
+      #hxOffer .stamp-row {
+        display: flex;
+        align-items: center;
+        gap: .55rem;
+        min-height: 112px;
+        margin: .35rem 0 .55rem;
+        color: #8A8175;
+        font-size: .8rem;
+        letter-spacing: .04em;
+      }
+      #hxOffer .stamp-row .was { text-transform: uppercase; letter-spacing: .14em; font-size: .68rem; font-weight: 600; }
+      #hxOffer .datestamp { margin: 0 8px; }
+      #hxOffer .datestamp s { font-size: .95rem; letter-spacing: 0; color: #6B6458; }
+      #hxOffer .stamp-row .olddate {
+        color: #6B6458;
+        font-size: 1rem;
+        letter-spacing: 0;
+        text-decoration-thickness: 2px;
+        text-decoration-color: #8A6A32;
+      }
+      #hxOffer .stamp-row .hx-burst {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: 104px;
+        height: 104px;
+        margin: 0 0 0 .15rem;
+        transform: rotate(-6deg);
+        flex: 0 0 auto;
+        filter: drop-shadow(0 4px 5px rgba(26,24,20,.22));
+      }
+      #hxOffer .datestamp .hx-burst .copy b { font-size: .98rem; }
+      #hxOffer .datestamp .hx-burst .copy i { font-size: .5rem; letter-spacing: .12em; }
+      #hxOffer .pct, #hxOffer h2 { position: relative; z-index: 2; }
+      #hxOffer .stamp-row { margin-bottom: 1.15rem; }
+
+      #top > main {
+        overflow: clip;
+      }
+      #top > main > section:first-child {
+        position: relative;
+        isolation: isolate;
+        clip-path: inset(0 -100vw);
+      }
+      #top > main > section:first-child > * {
+        position: relative;
+        z-index: 1;
+      }
+      #top > main > section:first-child::before {
+        content: "";
+        position: absolute;
+        z-index: 0;
+        pointer-events: none;
+        user-select: none;
+        inset: 0;
+        left: calc(50% - 50vw);
+        width: 100vw;
+        background:
+          linear-gradient(90deg, rgba(247,243,236,.94) 0%, rgba(247,243,236,.78) 28%, rgba(247,243,236,.28) 48%, rgba(247,243,236,.05) 70%, rgba(247,243,236,.12) 100%),
+          url("/assets/holiday-beach.jpg") center top / cover no-repeat;
+        mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent);
+      }
+      #top > main > section:first-child > figure {
+        background: transparent;
+        box-shadow: none;
+        overflow: hidden;
+      }
+      #top > main > section:first-child > figure > img {
+        content: url("/assets/hero-vial-plinth.webp?v=15");
+        object-fit: contain !important;
+        object-position: center 60% !important;
+        height: auto !important;
+        max-height: none !important;
+        filter: drop-shadow(14px 20px 16px rgba(76,58,32,.13));
+        /* Enlarge the vial on the marble plinth without rebuilding the asset. */
+        transform: scale(1.36);
+        transform-origin: 50% 66%;
+      }
+      @media (min-width: 768px) {
+        #top > main > section:first-child > .mx-auto {
+          grid-template-columns: 0.9fr 1.1fr !important;
+        }
+      }
+      @media (max-width: 767px) {
+        #top > main > section:first-child::before {
+          background:
+            linear-gradient(to bottom, rgba(247,243,236,.94) 0%, rgba(247,243,236,.62) 16%, rgba(247,243,236,.18) 36%, rgba(247,243,236,.08) 100%),
+            url("/assets/holiday-beach.jpg") 100% 42% / cover no-repeat;
+        }
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <main class="hx-molecular-shell">
+      <div id="root"></div>
+    </main>
+    <div id="hxSaleBar" role="region" aria-label="Holiday Sale. 25% off sitewide. Free shipping on 4 or more paid vials. A free 10 mL bac water bottle with every order.">
+      <span class="tag">Holiday Sale</span>
+      <span class="code">HOLIDAY25</span>
+      <span><strong>25% OFF</strong> sitewide</span>
+      <span class="perks">Free shipping on 4+ vials · Free 10 mL bac water</span>
+      <a class="give" href="#hxGiveaway">Winner · Roger Santana</a>
+      <a href="#catalog">Shop the catalog</a>
+    </div>
+    <div id="hxOffer" role="dialog" aria-modal="true" aria-labelledby="hxOfferTitle">
+      <div class="card">
+        <button class="x" type="button" aria-label="Close offer flyer" id="hxOfferClose">×</button>
+        <img class="photo" src="/assets/holiday-beach.jpg" alt="Palm tree wrapped in holiday lights on a sunset beach">
+        <div class="sheet">
+          <p class="brand">HARMONYX</p>
+          <h2 id="hxOfferTitle">Holiday <em>Sale</em></h2>
+          <p class="lede">Three gifts on the research catalog.</p>
+          <p class="giveaway-line"><a href="#hxGiveaway" id="hxOfferGiveaway">Giveaway</a> — congratulations to Roger Santana, our first winner. Every purchase from December 11 through January 9 is one entry. Drawing January 10.</p>
+          <div class="offers">
+            <div class="offer">
+              <strong>25% off</strong>
+              <p>Sitewide, on every listed item. Code HOLIDAY25 is applied at checkout.</p>
+            </div>
+            <div class="offer">
+              <strong>Free shipping</strong>
+              <p>On 4 or more paid vials.</p>
+            </div>
+            <div class="offer">
+              <strong>Free bac water</strong>
+              <p>A 10 mL bottle with every order.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="shop" id="hxOfferShop" href="#catalog">Shop the Holiday Sale</a>
+            <p class="fine">For qualified research purchasers. Not for human or veterinary use.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        document.body.classList.add("hx-sale-on");
+        var KEY = "hx_offers_holiday25";
+        var el = document.getElementById("hxOffer");
+        if (!el) return;
+        function dismissed() {
+          try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+        }
+        function dismiss() {
+          try { localStorage.setItem(KEY, "1"); } catch (e) {}
+          el.classList.remove("open");
+        }
+        function aged() {
+          try { return localStorage.getItem("hx_age_ok_v1") === "1"; } catch (e) { return false; }
+        }
+        function show() {
+          if (dismissed()) return;
+          el.classList.add("open");
+        }
+        document.getElementById("hxOfferClose").addEventListener("click", dismiss);
+        document.getElementById("hxOfferShop").addEventListener("click", dismiss);
+        document.getElementById("hxOfferGiveaway").addEventListener("click", dismiss);
+        el.addEventListener("click", function (e) {
+          if (e.target === el) dismiss();
+        });
+        if (aged()) {
+          setTimeout(show, 500);
+        } else {
+          var n = 0;
+          var t = setInterval(function () {
+            n += 1;
+            if (aged()) { clearInterval(t); setTimeout(show, 400); }
+            if (n > 120) clearInterval(t);
+          }, 500);
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        var markup = ''
+          + '<section id="hxGiveaway" aria-label="First giveaway winner, Roger Santana">'
+          + '<div class="lights" aria-hidden="true"></div>'
+          + '<div class="card">'
+          + '<img src="/assets/giveaway-winner.jpg" alt="Holiday Super Peptide Kit: a black hard case beside vials of GLP-3X 30 mg, KLOW 80 mg, NAD+ 1000 mg, and bacteriostatic water 30 mL.">'
+          + '<div class="copy">'
+          + '<p class="kicker">December 10, 2026</p>'
+          + '<h2>Congratulations, Roger Santana.</h2>'
+          + '<p class="lede">Our first giveaway winner. He received the <strong>Holiday Super Peptide Kit</strong>.</p>'
+          + '<ul>'
+          + '<li>KLOW 80 mg</li>'
+          + '<li>GLP-3X 30 mg</li>'
+          + '<li>NAD+ 1000 mg</li>'
+          + '<li>Bac water 30 mL</li>'
+          + '<li>Hard case for travel and storage</li>'
+          + '<li>Storage vial caps</li>'
+          + '<li>Starter kit</li>'
+          + '</ul>'
+          + '<p class="lede">The next drawing is <strong>January 10</strong>. Every purchase between December 11 and January 9 is one entry.</p>'
+          + '<a class="enter" href="#catalog">Shop the catalog to enter</a>'
+          + '<p class="fine">For qualified research purchasers. Not for human or veterinary use.</p>'
+          + '</div></div></section>';
+        function place() {
+          var catalog = document.getElementById("catalog");
+          if (!catalog || !catalog.parentNode) return;
+          var existing = document.getElementById("hxGiveaway");
+          if (existing && existing.nextElementSibling === catalog) return;
+          if (existing) existing.remove();
+          var holder = document.createElement("div");
+          holder.innerHTML = markup;
+          catalog.parentNode.insertBefore(holder.firstElementChild, catalog);
+        }
+        new MutationObserver(place).observe(document.documentElement, {
+          childList: true,
+          subtree: true
+        });
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", place);
+        else place();
+      })();
+    </script>
+
+    <script>
+      (function () {
+        var RATE = 0.75;
+        function money(n) {
+          return "$" + n.toFixed(2);
+        }
+        function sale(n) {
+          return Math.round(n * RATE * 100) / 100;
+        }
+        function paint(el) {
+          if (!el || el.getAttribute("data-hx-sale") === "1") return;
+          if (el.closest && el.closest("#hxOffer, #hxSaleBar, #hxCatalogSale")) return;
+          var raw = (el.textContent || "").trim();
+          var m = raw.match(/^\$(\d{1,4}(?:,\d{3})*\.\d{2})$/);
+          if (!m) return;
+          var amount = parseFloat(m[1].replace(/,/g, ""));
+          if (!isFinite(amount) || amount <= 0) return;
+          el.setAttribute("data-hx-sale", "1");
+          el.innerHTML = '<s class="hx-was">' + raw + '</s><span class="hx-now">' + money(sale(amount)) + '</span><span class="hx-code">HOLIDAY25</span>';
+        }
+        
+        function injectGridComingSoon() {
+          return;
+          if (document.getElementById("hxComingSoonGrid")) return;
+          var cards = Array.from(document.querySelectorAll("article"));
+          var lastMP = null;
+          for (var i = 0; i < cards.length; i++) {
+            var t = cards[i].textContent || "";
+            if (t.indexOf("5-Amino-1MQ 50mg") !== -1 && t.indexOf("Most Popular") !== -1) {
+              lastMP = cards[i];
+              break;
+            }
+          }
+          if (!lastMP) return;
+          var li = lastMP.parentElement;
+          if (!li || li.tagName !== "LI") return;
+          var newLi = document.createElement("li");
+          newLi.id = "hxComingSoonGrid";
+          newLi.innerHTML =
+            '<div class="card">' +
+              '<div class="vial"><img src="/vials/nm5-endure-x.jpg?v=3" alt="NM5 Endure-X Blend" /></div>' +
+              '<p class="kicker">New Blend Coming Soon</p>' +
+              '<h3>NM5 Endure-X Blend</h3>' +
+              '<p class="blend">NAD+ 100 mg · MOTS-c 10 mg · 5-Amino-1MQ 10 mg<br><span style="font-size:.72rem;color:#8A8175;">Endurance & cellular energy research blend</span></p>' +
+              '<span class="badge">Arriving soon</span>' +
+            '</div>';
+          if (li.nextSibling) {
+            li.parentElement.insertBefore(newLi, li.nextSibling);
+          } else {
+            li.parentElement.appendChild(newLi);
+          }
+        }
+
+        function scan() {
+          document.querySelectorAll("p.text-sm.tabular-nums").forEach(paint);
+        }
+        scan();
+        new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+      })();
+    </script>
+
+    <section id="hxPromoSignup" aria-label="Catalog updates">
+      <div class="card">
+        <p class="kicker">Catalog updates</p>
+        <h2>Get the next promotion.</h2>
+        <p class="lede">Leave your email and HarmonyX will send catalog updates and sale notices. No account needed.</p>
+        <form id="hxPromoForm">
+          <input id="hxPromoEmail" type="email" name="email" required autocomplete="email" placeholder="Email address" aria-label="Email address">
+          <label class="check"><input id="hxPromoOk" type="checkbox" required> Send me HarmonyX catalog updates and promotions.</label>
+          <div id="hxPromoTurnstile"></div>
+          <button type="submit">Join the list</button>
+          <p id="hxPromoMsg" class="msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+    <style>
+      #hxPromoSignup {
+        position: relative; z-index: 5;
+        padding: 1.5rem 1rem 2rem;
+        font-family: Inter, system-ui, sans-serif;
+        color: #1A1814;
+      }
+      #hxPromoSignup .card {
+        max-width: 36rem; margin: 0 auto;
+        background: #FFFCF7; border: 1px solid rgba(26,24,20,.12);
+        border-radius: 14px; padding: 1.25rem 1.25rem 1.1rem;
+      }
+      #hxPromoSignup .kicker {
+        margin: 0; font-size: .7rem; font-weight: 600; letter-spacing: .16em;
+        text-transform: uppercase; color: #B08A3E;
+      }
+      #hxPromoSignup h2 {
+        margin: .3rem 0 0; font-family: "Instrument Serif", Georgia, serif;
+        font-size: 1.8rem; font-weight: 400;
+      }
+      #hxPromoSignup .lede { margin: .45rem 0 0; color: #6B6458; font-size: .9rem; line-height: 1.5; }
+      #hxPromoSignup form { display: grid; gap: .7rem; margin-top: .9rem; }
+      #hxPromoSignup input[type="email"] {
+        width: 100%; box-sizing: border-box; border: 1px solid rgba(26,24,20,.16);
+        border-radius: 8px; padding: .75rem .8rem; font-size: 1rem; background: #fff;
+      }
+      #hxPromoSignup .check { display: flex; gap: .55rem; align-items: flex-start; color: #6B6458; font-size: .82rem; line-height: 1.4; }
+      #hxPromoSignup button {
+        border: 0; border-radius: 8px; background: #1A1814; color: #F7F3EC;
+        padding: .8rem 1rem; font-size: .95rem; cursor: pointer;
+      }
+      #hxPromoSignup button:disabled { opacity: .6; cursor: default; }
+      #hxPromoSignup .msg { margin: 0; min-height: 1.2em; font-size: .85rem; color: #6B6458; }
+    </style>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script>
+      (function () {
+        var ENDPOINT = "/api/order";
+        var SITEKEY = "0x4AAAAAAEPLL-DfcGg0HyYD";
+        var form = document.getElementById("hxPromoForm");
+        var msg = document.getElementById("hxPromoMsg");
+        var widgetId = null;
+        function say(text) { msg.textContent = text; }
+        function mount() {
+          if (!window.turnstile || widgetId !== null) return;
+          widgetId = window.turnstile.render("#hxPromoTurnstile", { sitekey: SITEKEY, theme: "light" });
+        }
+        var wait = setInterval(function () {
+          if (window.turnstile) { clearInterval(wait); mount(); }
+        }, 300);
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = document.getElementById("hxPromoEmail").value.trim();
+          var ok = document.getElementById("hxPromoOk").checked;
+          var token = widgetId !== null && window.turnstile ? window.turnstile.getResponse(widgetId) : "";
+          if (!ok) { say("Check the box so we know you want updates."); return; }
+          if (!token) { say("Complete the verification check, then try again."); return; }
+          var button = form.querySelector("button");
+          button.disabled = true;
+          say("Saving your email…");
+          fetch(ENDPOINT, {
+            method: "POST",
+            headers: { "Accept": "application/json", "Content-Type": "application/json" },
+            body: JSON.stringify({
+              type: "contact",
+              name: "Promotion list signup",
+              email: email,
+              message: "Add this address to the HarmonyX promotion list. They asked to receive catalog updates and promotions.",
+              turnstileToken: token
+            })
+          }).then(function (res) {
+            return res.json().catch(function () { return null; }).then(function (data) {
+              if (!res.ok || !data || data.success === false) throw new Error((data && (data.message || data.error)) || "Could not save that email.");
+              say("You're on the list. We'll email catalog updates to " + email + ".");
+              form.reset();
+              if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
+            });
+          }).catch(function (err) {
+            say(err.message || "Could not save that email. Write research@harmony-x.com and we'll add you.");
+          }).finally(function () { button.disabled = false; });
+        });
+      })();
+    </script>
+
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2b6da0a410d544b4b84743cdf36f0d7f","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+
+    <style>
+      .hx-most-popular-cream {
+        background-color: #F7F3EC !important;
+        border: 2px solid #B08A3E !important;
+        color: #1A1814 !important;
+        box-shadow: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+      .hx-most-popular-cream::before {
+        content: "★";
+        margin-right: 0.45em;
+        font-size: 1.05em;
+        line-height: 1;
+      }
+    </style>
+    <script>
+      (function () {
+        function restyle() {
+          document.querySelectorAll("span").forEach(function (el) {
+            var t = (el.textContent || "").trim().toLowerCase();
+            if (t === "most popular" || t === "new featured product") {
+              el.classList.add("hx-most-popular-cream");
+            }
+          });
+        }
+        new MutationObserver(restyle).observe(document.documentElement, { childList: true, subtree: true });
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", restyle);
+        else restyle();
+      })();
+    </script>
+
+
+    <style>
+      #hxComingSoon {
+        max-width: 72rem;
+        margin: 1.25rem auto 1.25rem;
+        padding: 0 1rem;
+      }
+      #hxComingSoon .card {
+        background: linear-gradient(135deg, #FFFCF7 0%, #F7F3EC 100%);
+        border: 1px solid rgba(176, 138, 62, 0.35);
+        border-radius: 16px;
+        padding: 1.5rem 1.75rem;
+        box-shadow: 0 8px 28px rgba(26, 24, 20, 0.06);
+        font-family: Inter, system-ui, sans-serif;
+        color: #1A1814;
+        display: flex;
+        align-items: center;
+        gap: 1.75rem;
+      }
+      #hxComingSoon .vial-wrap {
+        flex: 0 0 240px;
+        aspect-ratio: 1;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #ede6d8;
+      }
+      #hxComingSoon .vial-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        display: block;
+      }
+      #hxComingSoon .copy { flex: 1; min-width: 0; }
+      #hxComingSoon h2 { font-size: 2.1rem; }
+      @media (max-width: 640px) {
+        #hxComingSoon .card { flex-direction: column; text-align: center; gap: 1rem; }
+        #hxComingSoon .vial-wrap { flex-basis: 240px; margin: 0 auto; }
+      }
+      /* Move search bar under the filters */
+      .hx-search-moved {
+        order: 10;
+        width: 100%;
+        max-width: none !important;
+        margin-top: 0.75rem;
+      }
+      /* Highlight the search bar so it is easy to find */
+      input[placeholder="Search peptides"] {
+        border: 1.5px solid #B08A3E !important;
+        background: #FFFCF7 !important;
+        box-shadow: 0 0 0 3px rgba(176, 138, 62, 0.12), 0 2px 6px rgba(26, 24, 20, 0.06) !important;
+        border-radius: 10px !important;
+        padding-left: 2.5rem !important;
+        font-size: 0.95rem !important;
+        color: #1A1814 !important;
+      }
+      input[placeholder="Search peptides"]:focus {
+        border-color: #1A1814 !important;
+        box-shadow: 0 0 0 3px rgba(176, 138, 62, 0.25), 0 2px 8px rgba(26, 24, 20, 0.08) !important;
+        outline: none !important;
+      }
+      input[placeholder="Search peptides"]::placeholder {
+        color: #8A8175 !important;
+        font-weight: 500 !important;
+      }
+      #hxComingSoon .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        margin: 0 0 0.5rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #B08A3E;
+      }
+      #hxComingSoon .kicker::before {
+        content: "✦";
+        font-size: 0.85em;
+      }
+      #hxComingSoon h2 {
+        margin: 0;
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: 1.85rem;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+      #hxComingSoon .lede {
+        margin: 0.55rem 0 0;
+        color: #6B6458;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        max-width: 38rem;
+      }
+      #hxComingSoon .price {
+        margin: 0.85rem 0 0;
+        font-size: 1.15rem;
+        font-variant-numeric: tabular-nums;
+      }
+      #hxComingSoon .price s {
+        color: #8A8175;
+        font-weight: 400;
+        margin-right: 0.45rem;
+      }
+      #hxComingSoon .price strong {
+        color: #B08A3E;
+        font-size: 1.45rem;
+        font-weight: 600;
+      }
+      #hxComingSoon .price span {
+        display: inline-block;
+        margin-left: 0.45rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        font-weight: 600;
+        color: #B08A3E;
+      }
+      #hxComingSoon .add {
+        margin-top: 1rem;
+        border: 0;
+        border-radius: 8px;
+        background: #1A1814;
+        color: #F7F3EC;
+        padding: 0.75rem 1.1rem;
+        font-size: 0.92rem;
+        cursor: pointer;
+      }
+      #hxComingSoon .add:hover { background: #B08A3E; }
+    
+      /* Secondary Coming Soon card in the product grid */
+      #hxComingSoonGrid .card {
+        background: linear-gradient(135deg, #FFFCF7 0%, #F7F3EC 100%);
+        border: 1px solid rgba(176, 138, 62, 0.35);
+        border-radius: 12px;
+        padding: 0.75rem;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        font-family: Inter, system-ui, sans-serif;
+        color: #1A1814;
+      }
+      #hxComingSoonGrid .vial {
+        aspect-ratio: 1;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #ede6d8;
+        margin-bottom: 0.75rem;
+      }
+      #hxComingSoonGrid .vial img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+      #hxComingSoonGrid .kicker {
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #B08A3E;
+        margin: 0 0 0.35rem;
+      }
+      #hxComingSoonGrid h3 {
+        margin: 0;
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: 1.55rem;
+        font-weight: 400;
+        line-height: 1.15;
+      }
+      #hxComingSoonGrid .blend {
+        margin: 0.45rem 0 0;
+        font-size: 0.9rem;
+        color: #6B6458;
+        line-height: 1.45;
+      }
+      #hxComingSoonGrid .badge {
+        display: inline-block;
+        margin-top: auto;
+        padding: 0.3rem 0.65rem;
+        border-radius: 999px;
+        background: #1A1814;
+        color: #F7F3EC;
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        align-self: flex-start;
+      }
+</style>
+    <script>
+      (function () {
+        function injectComingSoon() {
+          if (document.getElementById("hxComingSoon")) return;
+          var heads = document.querySelectorAll("h2");
+          var target = null;
+          for (var i = 0; i < heads.length; i++) {
+            if ((heads[i].textContent || "").indexOf("Every vial we stand behind") !== -1) {
+              target = heads[i];
+              break;
+            }
+          }
+          if (!target) return;
+          var section = document.createElement("section");
+          section.id = "hxComingSoon";
+          section.setAttribute("aria-label", "Featured research blend");
+          section.innerHTML =
+            '<div class="card">' +
+              '<div class="vial-wrap">' +
+                '<img src="/vials/nm5-endure-x.jpg?v=4" alt="NM5 Endure-X Blend research vial" />' +
+              '</div>' +
+              '<div class="copy">' +
+                '<p class="kicker">Featured</p>' +
+                '<h2>NM5 Endure-X</h2>' +
+                '<p class="lede">NAD+ 100 mg · MOTS-c 10 mg · 5-Amino-1MQ 10 mg. Endurance and cellular energy research blend. In stock now.</p>' +
+                '<p class="price"><s>$99.99</s><strong>$74.99</strong><span>HOLIDAY25</span></p>' +
+                '<button type="button" class="add" id="hxFeaturedAdd">Add to request</button>' +
+              '</div>' +
+            '</div>';
+          var parent = target.parentElement;
+          if (parent && parent.parentElement) {
+            parent.parentElement.insertBefore(section, parent);
+          } else if (parent) {
+            parent.insertBefore(section, target);
+          }
+          var add = document.getElementById("hxFeaturedAdd");
+          if (add) {
+            add.addEventListener("click", function () {
+              var cards = document.querySelectorAll("article");
+              for (var c = 0; c < cards.length; c++) {
+                var label = cards[c].textContent || "";
+                if (label.indexOf("NM5 Endure-X") === -1) continue;
+                var buttons = cards[c].querySelectorAll("button");
+                for (var b = 0; b < buttons.length; b++) {
+                  if ((buttons[b].textContent || "").trim() === "Add to request") {
+                    buttons[b].click();
+                    return;
+                  }
+                }
+              }
+            });
+          }
+        }
+        function moveSearch() {
+          var search = document.querySelector('input[placeholder="Search peptides"]');
+          if (!search) return;
+          var wrap = search.closest(".relative") || search.parentElement;
+          if (!wrap || wrap.classList.contains("hx-search-moved")) return;
+          // Filter row is the container of the "All" button
+          var allBtn = Array.from(document.querySelectorAll("button")).find(function (b) {
+            return (b.textContent || "").trim() === "All";
+          });
+          if (!allBtn) return;
+          var filters = allBtn.parentElement;
+          if (!filters) return;
+          wrap.classList.add("hx-search-moved");
+          if (filters.parentElement) {
+            filters.parentElement.insertBefore(wrap, filters.nextSibling);
+          }
+        }
+        
+        function injectGridComingSoon() {
+          return;
+          if (document.getElementById("hxComingSoonGrid")) return;
+          var cards = Array.from(document.querySelectorAll("article"));
+          var lastMP = null;
+          for (var i = 0; i < cards.length; i++) {
+            var t = cards[i].textContent || "";
+            if (t.indexOf("5-Amino-1MQ 50mg") !== -1 && t.indexOf("Most Popular") !== -1) {
+              lastMP = cards[i];
+              break;
+            }
+          }
+          if (!lastMP) return;
+          var li = lastMP.parentElement;
+          if (!li || li.tagName !== "LI") return;
+          var newLi = document.createElement("li");
+          newLi.id = "hxComingSoonGrid";
+          newLi.innerHTML =
+            '<div class="card">' +
+              '<div class="vial"><img src="/vials/nm5-endure-x.jpg?v=3" alt="NM5 Endure-X Blend" /></div>' +
+              '<p class="kicker">New Blend Coming Soon</p>' +
+              '<h3>NM5 Endure-X Blend</h3>' +
+              '<p class="blend">NAD+ 100 mg · MOTS-c 10 mg · 5-Amino-1MQ 10 mg<br><span style="font-size:.72rem;color:#8A8175;">Endurance & cellular energy research blend</span></p>' +
+              '<span class="badge">Arriving soon</span>' +
+            '</div>';
+          if (li.nextSibling) {
+            li.parentElement.insertBefore(newLi, li.nextSibling);
+          } else {
+            li.parentElement.appendChild(newLi);
+          }
+        }
+
+        function scan() {
+          injectComingSoon();
+          injectGridComingSoon();
+          moveSearch();
+        }
+        new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan);
+        else scan();
+      })();
+    </script>
+
+
+    <!-- hx-research-films -->
+    <script>
+      (function () {
+        var FILMS = {
+          nad: {
+            src: "/films/nad-plus.mp4?v=1",
+            poster: "/films/nad-poster.jpg?v=1",
+            label: "Watch the NAD+ film"
+          },
+          stack: {
+            src: "/films/wolverine-stack.mp4?v=1",
+            poster: "/films/wolverine-poster.jpg?v=1",
+            label: "Watch the Wolverine film"
+          }
+        };
+        function filmFor(name) {
+          var n = String(name || "").replace(/\s+/g, " ").trim();
+          if (/^NAD\+/i.test(n)) return FILMS.nad;
+          if (/^Wolverine\b/i.test(n)) return FILMS.stack;
+          if (/^(BPC-157|TB-500)\b/i.test(n)) {
+            return {
+              src: FILMS.stack.src,
+              poster: FILMS.stack.poster,
+              label: "Watch the Wolverine Stack film"
+            };
+          }
+          return null;
+        }
+        function panelOf(node) {
+          var el = node;
+          while (el && el !== document.body) {
+            if (el.querySelector && el.querySelector("[class*='text-3xl']")) return el;
+            el = el.parentElement;
+          }
+          return null;
+        }
+        function addFilmButtons() {
+          var links = document.querySelectorAll("a");
+          for (var i = 0; i < links.length; i++) {
+            var a = links[i];
+            if ((a.textContent || "").trim() !== "Request COA") continue;
+            var panel = panelOf(a);
+            if (!panel || panel.querySelector(".hx-film-btn")) continue;
+            var title = panel.querySelector("[class*='text-3xl']");
+            var film = filmFor(title && title.textContent);
+            if (!film) continue;
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "hx-film-btn";
+            btn.textContent = film.label;
+            btn.setAttribute("data-src", film.src);
+            btn.setAttribute("data-poster", film.poster);
+            btn.style.cssText = "display:inline-flex;align-items:center;border:1px solid #C4A35A;border-radius:6px;padding:.35rem .7rem;font-size:.8rem;color:#1A1814;background:#FBF6EA;cursor:pointer;font-family:inherit;";
+            btn.addEventListener("click", function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              var button = e.currentTarget;
+              var host = panelOf(button);
+              if (!host) return;
+              var wrap = host.querySelector(".hx-film-wrap");
+              if (!wrap) {
+                wrap = document.createElement("div");
+                wrap.className = "hx-film-wrap";
+                wrap.style.cssText = "margin:1.1rem 0 0;";
+                var video = document.createElement("video");
+                video.controls = true;
+                video.playsInline = true;
+                video.setAttribute("playsinline", "");
+                video.preload = "metadata";
+                video.poster = button.getAttribute("data-poster") || "";
+                video.src = button.getAttribute("data-src") || "";
+                video.style.cssText = "width:100%;max-height:360px;border-radius:12px;background:#0c1424;display:block;";
+                var note = document.createElement("p");
+                note.textContent = "Research use only · Not for human consumption";
+                note.style.cssText = "margin:.45rem 0 0;font-size:.75rem;letter-spacing:.03em;color:#8A8175;";
+                wrap.appendChild(video);
+                wrap.appendChild(note);
+                var row = button.parentElement;
+                if (row && row.parentElement) row.parentElement.insertBefore(wrap, row);
+                else host.appendChild(wrap);
+              }
+              var v = wrap.querySelector("video");
+              if (wrap.scrollIntoView) wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+              if (v && v.play) v.play().catch(function () {});
+            });
+            if (a.parentElement) a.parentElement.appendChild(btn);
+          }
+        }
+        new MutationObserver(addFilmButtons).observe(document.documentElement, { childList: true, subtree: true });
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addFilmButtons);
+        else addFilmButtons();
+      })();
+    </script>
+
+</body>
+</html>
+
