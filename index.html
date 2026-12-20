@@ -1695,6 +1695,11 @@
             src: "/films/klow.mp4?v=2",
             poster: "/films/klow-poster.jpg?v=1",
             label: "Watch the KLOW film"
+          },
+          amino: {
+            src: "/films/what-is-5-amino-1mq.mp4?v=2",
+            poster: "/films/what-is-5-amino-1mq-poster.jpg?v=1",
+            label: "Watch the 5-Amino-1MQ film"
           }
         };
         function filmFor(name) {
@@ -1702,6 +1707,7 @@
           if (/^NAD\+/i.test(n)) return FILMS.nad;
           if (/^Wolverine\b/i.test(n)) return FILMS.stack;
           if (/^KLOW\b/i.test(n)) return FILMS.klow;
+          if (/^5[-\s]?Amino-?1MQ\b/i.test(n)) return FILMS.amino;
           if (/^(BPC-157|TB-500)\b/i.test(n)) {
             return {
               src: FILMS.stack.src,
