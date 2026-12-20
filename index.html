@@ -1706,6 +1706,41 @@
           }
           return null;
         }
+        function openFilmOverlay(src, poster, title) {
+          var existing = document.getElementById("hxFilmOverlay");
+          if (existing) existing.remove();
+          var overlay = document.createElement("div");
+          overlay.id = "hxFilmOverlay";
+          overlay.style.cssText = "position:fixed;inset:0;z-index:100;background:rgba(12,20,36,.72);display:flex;align-items:center;justify-content:center;padding:1rem;";
+          var card = document.createElement("div");
+          card.style.cssText = "background:#F7F3EC;border-radius:16px;max-width:720px;width:100%;padding:1rem;position:relative;";
+          var close = document.createElement("button");
+          close.type = "button";
+          close.textContent = "×";
+          close.setAttribute("aria-label", "Close film");
+          close.style.cssText = "position:absolute;top:.5rem;right:.5rem;width:2rem;height:2rem;border:0;border-radius:999px;background:#fff;font-size:1.25rem;cursor:pointer;";
+          close.onclick = function () { overlay.remove(); };
+          var video = document.createElement("video");
+          video.controls = true;
+          video.playsInline = true;
+          video.setAttribute("playsinline", "");
+          video.preload = "metadata";
+          video.poster = poster || "";
+          video.src = src || "";
+          video.style.cssText = "width:100%;max-height:70vh;border-radius:12px;background:#0c1424;display:block;";
+          var note = document.createElement("p");
+          note.textContent = "Research use only · Not for human consumption";
+          note.style.cssText = "margin:.6rem 0 0;font-size:.75rem;color:#8A8175;text-align:center;";
+          card.appendChild(close);
+          card.appendChild(video);
+          card.appendChild(note);
+          overlay.appendChild(card);
+          overlay.addEventListener("click", function (e) {
+            if (e.target === overlay) overlay.remove();
+          });
+          document.body.appendChild(overlay);
+          video.play().catch(function () {});
+        }
         function addFilmButtons() {
           var links = document.querySelectorAll("a");
           for (var i = 0; i < links.length; i++) {
@@ -1720,40 +1755,11 @@
             btn.type = "button";
             btn.className = "hx-film-btn";
             btn.textContent = film.label;
-            btn.setAttribute("data-src", film.src);
-            btn.setAttribute("data-poster", film.poster);
             btn.style.cssText = "display:inline-flex;align-items:center;border:1px solid #C4A35A;border-radius:6px;padding:.35rem .7rem;font-size:.8rem;color:#1A1814;background:#FBF6EA;cursor:pointer;font-family:inherit;";
             btn.addEventListener("click", function (e) {
               e.preventDefault();
               e.stopPropagation();
-              var button = e.currentTarget;
-              var host = panelOf(button);
-              if (!host) return;
-              var wrap = host.querySelector(".hx-film-wrap");
-              if (!wrap) {
-                wrap = document.createElement("div");
-                wrap.className = "hx-film-wrap";
-                wrap.style.cssText = "margin:1.1rem 0 0;";
-                var video = document.createElement("video");
-                video.controls = true;
-                video.playsInline = true;
-                video.setAttribute("playsinline", "");
-                video.preload = "metadata";
-                video.poster = button.getAttribute("data-poster") || "";
-                video.src = button.getAttribute("data-src") || "";
-                video.style.cssText = "width:100%;max-height:360px;border-radius:12px;background:#0c1424;display:block;";
-                var note = document.createElement("p");
-                note.textContent = "Research use only · Not for human consumption";
-                note.style.cssText = "margin:.45rem 0 0;font-size:.75rem;letter-spacing:.03em;color:#8A8175;";
-                wrap.appendChild(video);
-                wrap.appendChild(note);
-                var row = button.parentElement;
-                if (row && row.parentElement) row.parentElement.insertBefore(wrap, row);
-                else host.appendChild(wrap);
-              }
-              var v = wrap.querySelector("video");
-              if (wrap.scrollIntoView) wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
-              if (v && v.play) v.play().catch(function () {});
+              openFilmOverlay(film.src, film.poster, film.label);
             });
             if (a.parentElement) a.parentElement.appendChild(btn);
           }
@@ -1766,141 +1772,3 @@
 
 </body>
 </html>
-
-
-    <!-- hx-panel-scroll-fix -->
-    <style>
-      /* Ensure product detail and request panels stay scrollable even with embedded videos */
-      .fixed.inset-x-0.bottom-0.z-50,
-      .fixed.inset-y-0.right-0.z-50,
-      [class*="fixed"][class*="z-50"][class*="overflow-y-auto"],
-      [class*="fixed"][class*="inset-x-0"][class*="bottom-0"],
-      [class*="fixed"][class*="inset-y-0"] {
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        overscroll-behavior: contain !important;
-        touch-action: pan-y !important;
-        max-height: 90dvh !important;
-        height: auto !important;
-      }
-      .hx-film-wrap {
-        margin: 1rem 0;
-        position: relative;
-        z-index: 1;
-      }
-      .hx-film-wrap video {
-        width: 100% !important;
-        max-height: 240px !important;
-        border-radius: 12px;
-        background: #0c1424;
-        display: block;
-        pointer-events: auto;
-      }
-      /* Prevent video from blocking scroll on touch devices */
-      .hx-film-wrap video::-webkit-media-controls {
-        pointer-events: auto;
-      }
-    </style>
-    <script>
-      (function () {
-        // Reinforce scrollability on any product panel that receives a film button or video
-        function ensurePanelScroll(panel) {
-          if (!panel) return;
-          panel.style.overflowY = "auto";
-          panel.style.webkitOverflowScrolling = "touch";
-          panel.style.overscrollBehavior = "contain";
-          panel.style.touchAction = "pan-y";
-          panel.style.maxHeight = "90dvh";
-          panel.style.height = "auto";
-        }
-        var origAdd = window.__hxAddFilmButtons;
-        // Hook into existing film observer by re-scanning periodically for open panels
-        function scanPanels() {
-          var titles = document.querySelectorAll("[class*='text-3xl']");
-          for (var i = 0; i < titles.length; i++) {
-            var panel = titles[i];
-            while (panel && panel !== document.body) {
-              if (panel.className && /fixed/.test(panel.className) && /z-50/.test(panel.className)) {
-                ensurePanelScroll(panel);
-                break;
-              }
-              panel = panel.parentElement;
-            }
-          }
-        }
-        new MutationObserver(scanPanels).observe(document.documentElement, { childList: true, subtree: true });
-        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scanPanels);
-        else scanPanels();
-        // Also run after a short delay in case panels open later
-        setTimeout(scanPanels, 500);
-        setTimeout(scanPanels, 1500);
-      })();
-    </script>
-
-    <!-- hx-panel-scroll-fix-v2 -->
-    <style>
-      /* Stronger fix: force product & request panels to be scrollable */
-      [class*="fixed"][class*="z-50"] {
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        overscroll-behavior: contain !important;
-        touch-action: pan-y !important;
-        max-height: 90vh !important;
-        max-height: 90dvh !important;
-      }
-      /* Desktop centered product modal: remove transform that breaks overflow in some browsers */
-      @media (min-width: 768px) {
-        [class*="fixed"][class*="z-50"][class*="-translate-y-1/2"] {
-          top: 4vh !important;
-          left: 50% !important;
-          transform: translateX(-50%) !important; /* keep horizontal center, drop vertical translate */
-          max-height: 92vh !important;
-          overflow-y: auto !important;
-          height: auto !important;
-        }
-      }
-      .hx-film-wrap video {
-        max-height: 220px !important;
-        pointer-events: auto;
-      }
-    </style>
-    <script>
-      (function () {
-        function forceScroll(el) {
-          if (!el || !el.style) return;
-          el.style.overflowY = "auto";
-          el.style.webkitOverflowScrolling = "touch";
-          el.style.overscrollBehavior = "contain";
-          el.style.touchAction = "pan-y";
-          el.style.maxHeight = "90dvh";
-        }
-        function fixOpenPanels() {
-          // Find any open product/request panels
-          var candidates = document.querySelectorAll("[class*='fixed'][class*='z-50']");
-          for (var i = 0; i < candidates.length; i++) {
-            var el = candidates[i];
-            // Only touch ones that look like content panels (have a title or are tall)
-            if (el.querySelector("[class*='text-3xl'], [class*='text-2xl']") || el.scrollHeight > window.innerHeight * 0.6) {
-              forceScroll(el);
-              // Desktop: neutralize vertical transform if present
-              if (window.innerWidth >= 768 && el.className.indexOf("-translate-y-1/2") !== -1) {
-                el.style.top = "4vh";
-                el.style.transform = "translateX(-50%)";
-                el.style.maxHeight = "92vh";
-              }
-            }
-          }
-        }
-        // Run on mutations and periodically while panels are open
-        var obs = new MutationObserver(function () {
-          requestAnimationFrame(fixOpenPanels);
-        });
-        obs.observe(document.documentElement, { childList: true, subtree: true });
-        setInterval(fixOpenPanels, 800);
-        if (document.readyState === "loading") {
-          document.addEventListener("DOMContentLoaded", fixOpenPanels);
-        } else {
-          fixOpenPanels();
-        }
-      })();
-    </script>
