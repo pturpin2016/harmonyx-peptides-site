@@ -1716,26 +1716,26 @@
           if (existing) existing.remove();
           var overlay = document.createElement("div");
           overlay.id = "hxFilmOverlay";
-          overlay.style.cssText = "position:fixed;inset:0;z-index:200;background:rgba(12,20,36,.78);display:flex;align-items:center;justify-content:center;padding:1rem;";
+          overlay.style.cssText = "position:fixed;inset:0;z-index:300;background:rgba(12,20,36,.78);display:flex;align-items:center;justify-content:center;padding:1rem;";
           var card = document.createElement("div");
-          card.style.cssText = "background:#F7F3EC;border-radius:16px;max-width:720px;width:100%;padding:0 1rem 1rem;position:relative;";
-          var bar = document.createElement("div");
-          bar.style.cssText = "display:flex;align-items:center;justify-content:space-between;height:3.25rem;";
-          var label = document.createElement("span");
-          label.textContent = title || "Film";
-          label.style.cssText = "font-size:.85rem;color:#6B6458;";
+          card.style.cssText = "background:#F7F3EC;border-radius:16px;max-width:720px;width:100%;padding:1rem;position:relative;";
           var close = document.createElement("button");
           close.type = "button";
           close.textContent = "×";
           close.setAttribute("aria-label", "Close film");
-          close.style.cssText = "width:2.75rem;height:2.75rem;border:0;border-radius:999px;background:#fff;font-size:1.6rem;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.12);";
-          close.addEventListener("click", function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            overlay.remove();
-          });
-          bar.appendChild(label);
-          bar.appendChild(close);
+          close.style.cssText = "position:fixed;top:1rem;right:1rem;width:3rem;height:3rem;border:0;border-radius:999px;background:#fff;color:#1A1814;font-size:1.8rem;cursor:pointer;z-index:400;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:auto;";
+          function doClose(e) {
+            if (e) { e.preventDefault(); e.stopPropagation(); }
+            var el = document.getElementById("hxFilmOverlay");
+            if (el) el.remove();
+            document.removeEventListener("keydown", onKey);
+          }
+          function onKey(e) {
+            if (e.key === "Escape") doClose(e);
+          }
+          close.addEventListener("click", doClose, true);
+          close.addEventListener("pointerdown", doClose, true);
+          close.addEventListener("touchend", doClose, true);
           var video = document.createElement("video");
           video.controls = true;
           video.playsInline = true;
@@ -1747,13 +1747,14 @@
           var note = document.createElement("p");
           note.textContent = "Research use only · Not for human consumption";
           note.style.cssText = "margin:.6rem 0 0;font-size:.75rem;color:#8A8175;text-align:center;";
-          card.appendChild(bar);
           card.appendChild(video);
           card.appendChild(note);
           overlay.appendChild(card);
+          overlay.appendChild(close);
           overlay.addEventListener("click", function (e) {
-            if (e.target === overlay) overlay.remove();
+            if (e.target === overlay) doClose(e);
           });
+          document.addEventListener("keydown", onKey);
           document.body.appendChild(overlay);
           video.play().catch(function () {});
         }
