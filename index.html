@@ -1677,7 +1677,7 @@
     </script>
 
 
-    <!-- hx-research-films amino -->
+    <!-- hx-research-films tesamorelin -->
     <script>
       (function () {
         var FILMS = {
@@ -1700,6 +1700,11 @@
             src: "/films/what-is-5-amino-1mq.mp4?v=2",
             poster: "/films/what-is-5-amino-1mq-poster.jpg?v=1",
             label: "Watch the 5-Amino-1MQ film"
+          },
+          tesamorelin: {
+            src: "/films/what-is-tesamorelin.mp4?v=3",
+            poster: "/films/what-is-tesamorelin-poster.jpg?v=1",
+            label: "Watch the Tesamorelin film"
           }
         };
         function filmFor(name) {
@@ -1708,6 +1713,7 @@
           if (/^Wolverine\b/i.test(n)) return FILMS.stack;
           if (/^KLOW\b/i.test(n)) return FILMS.klow;
           if (/^5[-\s]?Amino-?1MQ\b/i.test(n)) return FILMS.amino;
+          if (/^Tesamorelin\b/i.test(n)) return FILMS.tesamorelin;
           if (/^(BPC-157|TB-500)\b/i.test(n)) {
             return {
               src: FILMS.stack.src,
@@ -1787,11 +1793,13 @@
             btn.className = "hx-film-btn";
             btn.textContent = film.label;
             btn.style.cssText = "display:inline-flex;align-items:center;border:1px solid #C4A35A;border-radius:6px;padding:.35rem .7rem;font-size:.8rem;color:#1A1814;background:#FBF6EA;cursor:pointer;font-family:inherit;";
-            btn.addEventListener("click", function (e) {
-              e.preventDefault();
-              e.stopPropagation();
-              openFilmOverlay(film.src, film.poster, film.label);
-            });
+            btn.addEventListener("click", (function (film) {
+              return function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                openFilmOverlay(film.src, film.poster, film.label);
+              };
+            })(film));
             if (a.parentElement) a.parentElement.appendChild(btn);
           }
         }
