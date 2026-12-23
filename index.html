@@ -1986,6 +1986,9 @@
                 videos.setAttribute("data-hx-videos", "1");
                 videos.textContent = "Videos";
                 videos.className = a.className;
+                videos.addEventListener("click", function (e) {
+                  e.stopPropagation();
+                });
                 insertAfter(a, videos, asItem);
               }
               if (scope && !scope.querySelector("[data-hx-basics]")) {
