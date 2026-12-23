@@ -1987,8 +1987,12 @@
                 videos.textContent = "Videos";
                 videos.className = a.className;
                 videos.addEventListener("click", function (e) {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+                  e.preventDefault();
                   e.stopPropagation();
-                });
+                  if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+                  window.location.assign("/videos/");
+                }, true);
                 insertAfter(a, videos, asItem);
               }
               if (scope && !scope.querySelector("[data-hx-basics]")) {
