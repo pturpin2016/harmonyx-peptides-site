@@ -1954,8 +1954,20 @@
           section.querySelector("button").addEventListener("click", openBasics);
           catalog.parentNode.insertBefore(section, catalog);
         }
+        function insertAfter(anchor, node, asItem) {
+          var parent = anchor.parentElement;
+          if (!parent) return;
+          if (asItem) {
+            var li = document.createElement("li");
+            li.appendChild(node);
+            var liAnchor = anchor.parentElement.tagName === "LI" ? anchor.parentElement : anchor;
+            liAnchor.parentElement.insertBefore(li, liAnchor.nextSibling);
+          } else {
+            parent.insertBefore(node, anchor.nextSibling);
+          }
+        }
         function addHeaderLink() {
-          var headers = document.querySelectorAll("header");
+          var headers = document.querySelectorAll("header, footer");
           for (var h = 0; h < headers.length; h++) {
             var links = headers[h].querySelectorAll("a");
             for (var i = 0; i < links.length; i++) {
@@ -1963,20 +1975,28 @@
               if ((a.textContent || "").trim() !== "Catalog") continue;
               var parent = a.parentElement;
               if (!parent) continue;
-              var scope = parent.tagName === "LI" ? parent.parentElement : parent;
-              if (!scope || scope.querySelector("[data-hx-basics]")) continue;
-              var link = document.createElement("a");
-              link.href = "#what-is-a-peptide";
-              link.setAttribute("data-hx-basics", "1");
-              link.textContent = "What is a peptide?";
-              link.className = a.className;
-              link.addEventListener("click", openBasics);
-              if (parent.tagName === "LI") {
-                var li = document.createElement("li");
-                li.appendChild(link);
-                parent.parentElement.insertBefore(li, parent.nextSibling);
-              } else {
-                parent.insertBefore(link, a.nextSibling);
+              var asItem = parent.tagName === "LI";
+              var scope = asItem ? parent.parentElement : parent;
+              if (!scope || scope.querySelector("[data-hx-videos]")) {
+                if (!scope || scope.querySelector("[data-hx-basics]")) continue;
+              }
+              if (scope && !scope.querySelector("[data-hx-videos]")) {
+                var videos = document.createElement("a");
+                videos.href = "/videos/";
+                videos.setAttribute("data-hx-videos", "1");
+                videos.textContent = "Videos";
+                videos.className = a.className;
+                insertAfter(a, videos, asItem);
+              }
+              if (scope && !scope.querySelector("[data-hx-basics]")) {
+                var link = document.createElement("a");
+                link.href = "#what-is-a-peptide";
+                link.setAttribute("data-hx-basics", "1");
+                link.textContent = "What is a peptide?";
+                link.className = a.className;
+                link.addEventListener("click", openBasics);
+                var after = scope.querySelector("[data-hx-videos]") || a;
+                insertAfter(after, link, asItem);
               }
             }
           }
